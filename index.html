@@ -91,6 +91,27 @@
   .anrow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
   .anrow:first-child{border-top:0}
   .anrow b{color:var(--terra);font-size:13px;letter-spacing:.5px}
+
+  /* TASTO VISUAL TRAINING (visibile in tutte le sezioni) */
+  .vtbtn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-top:-14px;padding:16px;
+    border-radius:16px;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22);
+    background:linear-gradient(120deg,#10204A,#1E5A8C,#10204A);background-size:250% 100%;animation:vtflow 7s ease infinite}
+  .vtbtn:active{transform:scale(.97)}
+  .vtbtn:before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:vtshine 3.6s ease-in-out infinite}
+  .vtbtn .ic{flex:0 0 auto;width:48px;height:48px;border-radius:12px;background:#C8F25A;color:#10204A;display:grid;place-items:center}
+  .vtbtn svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+  .vtbtn .pupil{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:vtlook 2.4s ease-in-out infinite}
+  .vtbtn .tx{font-size:22px;font-weight:800;letter-spacing:.5px;line-height:1.1}
+  .vtbtn .tx small{display:block;font-size:13px;font-weight:600;letter-spacing:0;opacity:.9;margin-top:3px}
+  .vtbtn .go{margin-left:auto;font-size:26px;font-weight:800;color:#C8F25A;animation:vtnudge 1.4s ease-in-out infinite}
+  @keyframes vtflow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+  @keyframes vtshine{0%{left:-60%}60%,100%{left:130%}}
+  @keyframes vtlook{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  @keyframes vtnudge{50%{transform:translateX(4px)}}
+  @media (prefers-reduced-motion:reduce){.vtbtn,.vtbtn:before,.vtbtn .pupil,.vtbtn .go{animation:none}}
+  .vtbtn ~ section .hero{margin-top:12px}
+  .vtbtn ~ section > h2:first-child{margin-top:18px}
 </style>
 </head>
 <body>
@@ -103,6 +124,12 @@
 </header>
 
 <div class="wrap">
+
+  <a class="vtbtn" href="https://cts-visual-training.vercel.app/" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="pupil" cx="12" cy="12" r="3"/></svg></span>
+    <span class="tx">VISUAL TRAINING<small>Esercizi, metronomo e stimoli</small></span>
+    <span class="go" aria-hidden="true">↗</span>
+  </a>
 
   <!-- OGGI -->
   <section id="tab-oggi">
