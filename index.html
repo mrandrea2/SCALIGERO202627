@@ -3,296 +3,296 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E3A1C">
-<title>CT Scaligero · Preparazione fisica</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎾</text></svg>">
+<meta name="theme-color" content="#00361A">
+<meta name="description" content="Programma della preparazione fisica del Circolo Tennis Scaligero">
+<title>Preparatori, CT Scaligero</title>
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{
-    --dark:#0E3A1C; --dark2:#16512A; --terra:#C4553B; --terra2:#A8402A;
-    --sand:#EDE7D9; --pale:#E8F0E5; --lime:#9FD27F; --ink:#14261A; --white:#fff;
-    --line:#D6D0C2;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:#F7F5EF;color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    padding-bottom:84px}
-  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+@font-face{font-family:"Archivo";src:url("archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --verde:#008037;--notte:#00361A;--palla:#EEE300;--fondo:#EAF2EC;--carta:#fff;--ink:#0D2417;--mut:#4A5F52;--linea:#CFDDD3;--terra:#B8431F;
+  --forza:#008037;--velocita:#B8431F;--resistenza:#1F57A4;--calcettone:#8A6400;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--ink);font:400 16px/1.45 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+:focus-visible{outline:3px solid #1F57A4;outline-offset:2px}
+h2{font-weight:800;font-stretch:88%;font-size:25px;line-height:1.1;letter-spacing:-.01em;margin:32px 0 12px}
+h2+.sotto{margin:-6px 0 14px}
+.sotto{color:var(--mut);font-size:15px}
+.nota{color:var(--mut);font-size:14px;margin-top:14px}
+.carta{background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:16px}
+.carta+.carta{margin-top:10px}
 
-  header{background:var(--dark);color:#fff;padding:16px 0 18px;border-bottom:4px solid var(--terra)}
-  .brand{font-size:13px;letter-spacing:2px;color:var(--lime);font-weight:700}
-  .today{font-size:15px;color:#CFE3D2;margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:10px 18px;border:0;border-radius:10px;
+  background:var(--verde);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.chiaro{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn.giallo{background:var(--palla);color:var(--notte)}
+.btn.rosso{background:var(--terra)}
+.btn:disabled{background:#DDE6DF;color:var(--mut);cursor:default}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border:1.5px solid var(--linea);border-radius:9px;background:#fff;font-weight:650;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.mini.rosso{color:var(--terra);border-color:#E3BFB2}
+.mini:disabled{opacity:.5}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
 
-  .hero{background:var(--terra);color:#fff;border-radius:16px;padding:18px;margin-top:-14px;
-    box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .hero .lab{font-size:13px;letter-spacing:2px;font-weight:700;opacity:.9}
-  .hero .theme{font-size:34px;font-weight:800;line-height:1.1;margin:4px 0 8px}
-  .hero .meta{font-size:15px;opacity:.95}
-  .weekpill{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
-    padding:4px 12px;font-weight:700;font-size:14px;margin-top:10px}
+.seg{display:flex;background:#D7E4DA;border-radius:11px;padding:3px;margin-top:16px}
+.seg button{flex:1;min-height:42px;padding:4px 6px;border:0;border-radius:9px;background:none;font-weight:650;font-size:15px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,54,26,.18)}
 
-  h2{font-size:20px;margin:26px 0 10px;color:var(--dark);font-weight:800}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;background:#fff;border:2px solid var(--line);color:var(--ink);
-    border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer}
-  .chip small{display:block;font-weight:500;font-size:11px;opacity:.7}
-  .chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
-  .chip.on small{opacity:.85}
+/* settimana: cinque giorni */
+.giorni{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:0;z-index:20;background:var(--fondo);padding:8px 0;margin:0 -2px}
+.giorni button{position:relative;display:flex;flex-direction:column;align-items:center;min-height:66px;padding:8px 0 6px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;line-height:1.1}
+.giorni span{font-size:13.5px;color:var(--mut);font-weight:600}
+.giorni b{font-size:22px;font-weight:800;font-stretch:85%;margin-top:3px}
+.giorni .oggi:not(.on){border-color:var(--verde)}
+.giorni .oggi:not(.on) span{color:var(--verde);font-weight:750}
+.giorni .on{background:var(--notte);border-color:var(--notte);color:#fff}
+.giorni .on span{color:#CFE4D6}
+.giorni .passato:not(.on) b{color:#7D8F84}
 
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-  .card h3{margin:0 0 8px;font-size:17px;color:var(--terra);font-weight:800}
-  ul.ex{margin:0;padding-left:20px}
-  ul.ex li{margin:7px 0;font-size:16px;line-height:1.35}
+/* barra in basso */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:flex;padding:0 6px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:62px;padding:9px 0 8px;border:0;background:none;color:var(--mut);font-size:12.5px;font-weight:650;white-space:nowrap}
+nav button svg.i{width:26px;height:26px}
+nav button.on{color:var(--verde)}
+nav button.on svg.i{fill:var(--palla)}
 
-  .vt{background:var(--dark);color:#fff;border-color:var(--dark)}
-  .vt h3{color:var(--lime)}
-  .vt ul.ex li{color:#E8F0E5}
+/* Visual training: tasto grande */
+.vt{position:relative;overflow:hidden;color:#fff;background:#12306B;text-decoration:none}
+.vt .occhio{color:var(--palla)}
+.vt .pupilla{fill:currentColor;stroke:none;animation:guarda 3.2s ease-in-out infinite}
+@keyframes guarda{0%,12%,100%{transform:none}25%,40%{transform:translateX(-3.5px)}60%,78%{transform:translateX(3.5px)}}
 
-  table{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px}
-  th{background:var(--dark);color:#fff;padding:7px 3px;border-radius:6px;font-size:12px}
-  td{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 3px;
-    text-align:center;font-weight:600;line-height:1.2}
-  td.wk{background:var(--terra);color:#fff;font-weight:800;font-size:17px;border-color:var(--terra)}
-  tr.now td{background:var(--pale);border-color:var(--dark)}
-  tr.now td.wk{background:var(--dark);border-color:var(--dark)}
-  td.today{outline:3px solid var(--terra);font-weight:800}
+/* messaggi */
+#msg{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.msg{pointer-events:auto;display:flex;align-items:center;gap:10px;width:100%;max-width:600px;padding:13px 14px;border-radius:12px;background:var(--notte);color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(0,54,26,.35);animation:sali .25s ease-out}
+.msg.err{background:#8C2A10}
+.msg button{margin-left:auto;flex-shrink:0;border:0;background:none;color:var(--palla);font-weight:750;min-height:36px;padding:4px 6px}
+@keyframes sali{from{transform:translateY(24px);opacity:0}}
 
-  .plus{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-  .plus h3{margin:0 0 6px;color:var(--dark);font-size:17px}
-  .modlist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-  .mod{background:var(--dark);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px}
-  .mod.alt{background:var(--terra)}
-  .steps{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
-  .step b{color:var(--terra)}
-
-  nav{position:fixed;left:0;right:0;bottom:0;background:var(--dark);display:flex;
-    padding-bottom:env(safe-area-inset-bottom)}
-  nav button{flex:1;background:none;border:0;border-top:4px solid transparent;color:#8FB697;
-    padding:13px 2px;font-size:11.5px;font-weight:800;letter-spacing:.5px;cursor:pointer}
-  nav button.on{color:#fff;border-top-color:var(--terra)}
-
-  .note{font-size:13px;color:#4A5A50;font-style:italic;margin:8px 0 0}
-  .setbtn{background:none;border:0;color:#CFE3D2;font-size:13px;text-decoration:underline;
-    padding:0;margin-top:8px;cursor:pointer}
-  .hidden{display:none}
-  .dsel{display:flex;gap:6px;margin:10px 0 4px}
-  .dsel button{flex:1;background:#fff;border:2px solid var(--line);border-radius:10px;
-    padding:9px 0;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
-  .dsel button.on{background:var(--dark);border-color:var(--dark);color:#fff}
-  .fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-  .fcard h4{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--dark)}
-  .fcard h4 em{font-style:normal;font-weight:600;font-size:13px;color:#4A5A50}
-  .fcard ul{margin:0;padding-left:18px}
-  .fcard li{font-size:14.5px;margin:4px 0;line-height:1.35}
-  .vtcard{background:var(--dark);border-color:var(--dark)}
-  .vtcard h4,.vtcard h4 em{color:#fff}
-  .vtcard li{color:#E4EFE6}
-  .anrow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
-  .anrow:first-child{border-top:0}
-  .anrow b{color:var(--terra);font-size:13px;letter-spacing:.5px}
-
-  /* TASTO VISUAL TRAINING (visibile in tutte le sezioni) */
-  .vtbtn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin-top:-14px;padding:16px;
-    border-radius:16px;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22);
-    background:linear-gradient(120deg,#10204A,#1E5A8C,#10204A);background-size:250% 100%;animation:vtflow 7s ease infinite}
-  .vtbtn:active{transform:scale(.97)}
-  .vtbtn:before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:vtshine 3.6s ease-in-out infinite}
-  .vtbtn .ic{flex:0 0 auto;width:48px;height:48px;border-radius:12px;background:#C8F25A;color:#10204A;display:grid;place-items:center}
-  .vtbtn svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-  .vtbtn .pupil{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:vtlook 2.4s ease-in-out infinite}
-  .vtbtn .tx{font-size:22px;font-weight:800;letter-spacing:.5px;line-height:1.1}
-  .vtbtn .tx small{display:block;font-size:13px;font-weight:600;letter-spacing:0;opacity:.9;margin-top:3px}
-  .vtbtn .go{margin-left:auto;font-size:26px;font-weight:800;color:#C8F25A;animation:vtnudge 1.4s ease-in-out infinite}
-  @keyframes vtflow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-  @keyframes vtshine{0%{left:-60%}60%,100%{left:130%}}
-  @keyframes vtlook{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-  @keyframes vtnudge{50%{transform:translateX(4px)}}
-  @media (prefers-reduced-motion:reduce){.vtbtn,.vtbtn:before,.vtbtn .pupil,.vtbtn .go{animation:none}}
-  .vtbtn ~ section .hero{margin-top:12px}
-  .vtbtn ~ section > h2:first-child{margin-top:18px}
+dialog{border:0;padding:0;width:min(440px,calc(100vw - 24px));border-radius:20px;color:var(--ink);background:#fff;box-shadow:0 24px 70px rgba(0,54,26,.4)}
+dialog::backdrop{background:rgba(0,35,17,.6)}
+dialog .in{padding:22px 18px 18px}
+dialog h2{margin:0 0 6px;font-size:23px}
+dialog p{color:var(--mut)}
+dialog .az{display:grid;gap:8px;margin-top:18px}
+@media (max-width:560px){dialog{margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.testa{background:var(--notte);color:#fff}
+.testa .riga{display:flex;align-items:center;gap:11px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
+.testa img{width:44px;height:44px;border-radius:50%;background:#fff}
+.testa h1{font-size:20px;font-weight:800;font-stretch:88%;line-height:1.1}
+.testa p{font-size:14px;color:#CFE4D6}
+.tema{background:var(--notte);color:#fff;padding:8px 0 34px}
+.tema p{font-size:16px;font-weight:600;color:#CFE4D6}
+.tema .grande{font-weight:850;font-stretch:78%;font-size:clamp(42px,13.5vw,64px);line-height:.94;letter-spacing:-.025em;margin:3px 0 0;color:var(--palla);overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-20px}
+.tasto{display:flex;align-items:center;gap:11px;min-height:76px;padding:10px 13px;border:0;border-radius:14px;text-align:left;text-decoration:none;transition:transform .12s}
+.tasto:active{transform:scale(.97)}
+.tasto svg.i{width:34px;height:34px}
+.tasto b{display:block;font-weight:800;font-stretch:85%;font-size:19px;line-height:1.05}
+.tasto small{display:block;font-size:13.5px;font-weight:550;line-height:1.2;margin-top:3px}
+.tasto.tm{background:var(--verde);color:#fff}
+.settnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 0}
+.settnav b{font-weight:750;font-size:16.5px;text-align:center;line-height:1.2}
+.settnav button{width:46px;height:44px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;display:grid;place-items:center}
+.settnav button:disabled{opacity:.35}
+.gruppi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.gruppi button{min-height:56px;padding:6px 2px;border:1.5px solid var(--linea);border-radius:11px;background:#fff;font-weight:700;font-size:14.5px;font-stretch:88%;line-height:1.15}
+.gruppi button small{display:block;font-weight:550;font-size:13px;color:var(--mut)}
+.gruppi .on{background:var(--verde);border-color:var(--verde);color:#fff}
+.gruppi .on small{color:#DDF0E3}
+.dai{background:var(--palla);color:var(--notte);border-radius:14px;padding:13px 15px;margin:12px 0}
+.dai b{font-weight:800}
+.lista{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.lista button{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:11px 14px;border:0;border-top:1px solid var(--linea);background:none;text-align:left;font-size:17px;line-height:1.3}
+.lista button:first-child{border-top:0}
+.lista i{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid #9DB3A4;display:grid;place-items:center}
+.lista .fatto{color:var(--mut)}
+.lista .fatto i{border-color:var(--verde);background:var(--verde);color:#fff}
+.lista .fatto i:after{content:"✓";font-style:normal;font-weight:800;font-size:16px}
+.capo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.capo h2{margin:0}
+.capo .mini{flex-shrink:0}
+details.vis{margin-top:12px;background:#12306B;color:#fff;border-radius:14px;padding:0 15px}
+details.vis summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-weight:750;font-size:17px;cursor:pointer;list-style:none}
+details.vis summary::-webkit-details-marker{display:none}
+details.vis summary svg{color:var(--palla);transition:transform .2s}
+details.vis[open] summary svg{transform:rotate(180deg)}
+details.vis li{padding:9px 0;border-top:1px solid rgba(255,255,255,.18);line-height:1.35}
+details.vis li:last-child{padding-bottom:15px}
+.m-FORZA{--c:var(--forza)}.m-VELOCITA{--c:var(--velocita)}.m-RESISTENZA{--c:var(--resistenza)}.m-CALCETTONE{--c:var(--calcettone)}
+.pl{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:12px;overflow:hidden;margin-bottom:7px;min-height:58px;padding-right:14px}
+.pl>span{align-self:stretch;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-stretch:78%;font-size:18px}
+.pl b{font-weight:800;font-stretch:88%;font-size:19px}
+.pl em{font-style:normal;font-weight:650;font-size:15px;color:var(--mut)}
+.pl em.pieno{color:var(--terra)}
+.pl.off b{text-decoration:line-through;color:var(--mut)}
+table.tab{width:calc(100% + 6px);margin:0 -3px;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.tab th{font-size:14px;font-weight:650;color:var(--mut);padding:3px 0}
+.tab th:first-child{width:52px;text-align:left}
+.tab th[scope=row]{line-height:1.15;color:var(--ink)}
+.tab th[scope=row] b{font-size:19px;font-weight:850;display:block}
+.tab td{padding:0}
+.tab td>*{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:54px;padding:4px 1px;border:1px solid var(--linea);border-radius:8px;background:#fff;font-size:12.5px;font-weight:650;font-stretch:76%;line-height:1.12;text-align:center}
+.tab td>*.qui{background:var(--palla);border-color:var(--notte);font-weight:750}
+.tab tr.ora td>*{border-color:var(--verde)}
+.tab.pt td>*{border-left:5px solid var(--c);font-size:14px;font-stretch:88%}
+.tab.pt small{font-size:13px;color:var(--mut);font-weight:600}
+.liv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--linea)}
+.liv:first-child{border-top:0}
+.liv b{display:block;font-weight:750}.liv span{color:var(--mut);font-size:15px}
+.campoin{width:100%;min-height:54px;padding:8px 13px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;font-size:17px}
+.etic{display:block;font-weight:700;margin:16px 0 6px}
+.fasce{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fasce button{min-height:46px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;font-weight:700;font-stretch:88%}
+.fasce .on{background:var(--notte);border-color:var(--notte);color:#fff}
+#tval{font-size:30px;font-weight:800;font-stretch:85%;text-align:center;min-height:66px}
+.esito{border-radius:14px;padding:18px 16px;margin-top:12px;color:#fff;background:var(--l)}
+.esito b{display:block;font-weight:850;font-stretch:80%;font-size:40px;line-height:1}
+.esito p{margin-top:6px}
+.l1{--l:#008037}.l2{--l:#4A8119}.l3{--l:#946600}.l4{--l:#B8431F}
+.rif{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
+.rif:first-of-type{border-top:0}
+.rif i{height:28px;border-radius:3px;background:var(--l)}
+.rif.qui{font-weight:800}
+.pila{display:flex;height:46px;gap:3px}
+.pila div{display:grid;place-items:center;background:var(--l);color:#fff;font-weight:800;font-size:18px;border-radius:4px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 12px;font-size:14.5px}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:12px;height:12px;border-radius:3px;background:var(--l)}
+.dato{display:flex;gap:18px;margin:8px 0 10px}
+.dato b{display:block;font-size:30px;font-weight:850;font-stretch:80%;line-height:1;color:var(--terra)}
+.dato b.ok{color:var(--verde)}
+.dato span{font-size:14.5px;color:var(--mut);line-height:1.25;display:block;margin-top:3px}
+.carta h3{font-size:19px;font-weight:800;font-stretch:90%;margin-bottom:5px}
+.righe>div{padding:12px 0;border-top:1px solid var(--linea)}.righe>div:first-child{border-top:0}
+.righe b{display:block}
+/* timer */
+#timer{position:fixed;inset:0;z-index:70;background:var(--notte);color:#fff;display:flex;flex-direction:column;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#timer.lavora{background:var(--palla);color:var(--notte)}
+#timer.recupera{background:#12306B}
+#timer .alto{display:flex;align-items:center;gap:10px}
+#timer .seg{flex:1;margin:0;background:rgba(255,255,255,.14)}
+#timer .seg button{color:#fff}#timer .seg .on{color:var(--ink)}
+.x{border:0;border-radius:10px;min-height:46px;padding:0 15px;font-weight:700;background:rgba(255,255,255,.16);color:inherit}
+.lavora .x{background:rgba(0,54,26,.12)}
+.pres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.pres button{min-height:64px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;background:none;color:#fff;font-weight:800;font-size:19px;font-stretch:88%;line-height:1.15}
+.pres small{display:block;font-weight:550;font-size:13.5px;font-stretch:100%;color:#CFE4D6}
+.pres .on{border-color:var(--palla);color:var(--palla)}
+.passo{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.18);font-size:18px;font-weight:650}
+.passo div{display:flex;align-items:center;gap:8px}
+.passo button{width:52px;height:50px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-size:26px;font-weight:700;line-height:1}
+.passo b{min-width:66px;text-align:center;font-size:26px;font-weight:800;font-stretch:85%}
+.gt{margin:auto;text-align:center;font-weight:850;font-stretch:78%;font-size:min(56vw,270px);line-height:.95;font-variant-numeric:tabular-nums}
+.gt.cr{font-size:min(27vw,130px);letter-spacing:-.02em}
+.fs{text-align:center;font-weight:800;font-stretch:88%;font-size:32px;margin-top:22px}
+.gi{text-align:center;font-size:19px;font-weight:650}
+.basso{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.basso .btn{min-height:66px;font-size:19px}
+.basso .btn:only-child{grid-column:1/-1}
+.lavora .btn.giallo{background:var(--notte);color:#fff}
+.giri{max-height:30vh;overflow:auto}
+.giri div{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.18);font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <div class="brand">CT SCALIGERO · PREPARAZIONE FISICA</div>
-    <div class="today" id="dateline"></div>
-  </div>
-</header>
-
-<div class="wrap">
-
-  <a class="vtbtn" href="https://cts-visual-training.vercel.app/" target="_blank" rel="noopener">
-    <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="pupil" cx="12" cy="12" r="3"/></svg></span>
-    <span class="tx">VISUAL TRAINING<small>Esercizi, metronomo e stimoli</small></span>
-    <span class="go" aria-hidden="true">↗</span>
-  </a>
-
-  <!-- OGGI -->
+<header class="testa"><div class="wrap riga"><img src="logo.png" alt="Circolo Tennis Scaligero" width="44" height="44"><div><h1>Preparazione fisica</h1><p id="dateline"></p></div></div></header>
+<main>
   <section id="tab-oggi">
-    <div class="hero">
-      <div class="lab" id="herolab">OGGI SI LAVORA SU</div>
-      <div class="theme" id="herotheme">—</div>
-      <div class="meta" id="herometa"></div>
-      <div class="weekpill" id="heroweek"></div>
-    </div>
-
-    <div class="dsel" id="dsel"></div>
-
-    <h2 id="titGruppo">Cosa si fa oggi</h2>
-    <div class="dsel" id="tiposel"></div>
-
-    <div id="exercises"></div>
-
-    <h2 id="titPlus">Corsi Plus di oggi</h2>
-    <div id="plusToday"></div>
-  </section>
-
-  <!-- ROTAZIONE -->
-  <section id="tab-rot" class="hidden">
-    <h2>Rotazione delle settimane</h2>
-    <p class="note">Ogni settimana contiene tutti e cinque i temi: cambia solo il giorno. Si parte da A e si prosegue B, C, D, E, poi si ricomincia.</p>
-    <div id="grid"></div>
-    <p class="note" id="gridnote"></p>
-    <button class="setbtn" id="fixweek" style="color:#2E7D32">Correggi la settimana in corso</button>
-  </section>
-
-  <!-- PLUS -->
-  <section id="tab-plus" class="hidden">
-    <h2>Corsi Plus agonisti</h2>
-    <div id="plusLinkTop"></div>
-    <p class="note">Tre moduli al giorno. Cambiano orario ogni giorno e ogni settimana (ciclo di 3 settimane): chi viene sempre lo stesso giorno alla stessa ora li fa tutti. Venerdì 17:30 sempre calcettone.</p>
-    <h3 id="plusWeekTit" style="margin:14px 0 6px">Questa settimana</h3>
-    <div id="plusWeek"></div>
-    <h3 id="plusNextTit" style="margin:18px 0 6px">Prossima settimana</h3>
-    <div id="plusNext"></div>
-    <h2>Struttura di ogni seduta Plus</h2>
-    <div class="steps">
-      <div class="step"><b>INIZIALE</b> · Mobilità</div>
-      <div class="step"><b>CENTRALE</b> · Il tema del modulo</div>
-      <div class="step"><b>FINALE</b> · Stretching</div>
-    </div>
-    <p class="note">Forza: massimo 5 posti. Calcettone: solo venerdì alle 17:30.</p>
-  </section>
-
-  <!-- TEST -->
-  <section id="tab-test" class="hidden">
-    <div class="dsel" id="testSub" style="margin-top:14px">
-      <button data-v="an" class="on">ANALISI GRUPPO</button>
-      <button data-v="va">VALUTA UN RISULTATO</button>
-    </div>
-
-    <div id="testAn">
-      <div class="card" style="background:var(--dark);border-color:var(--dark);color:#fff">
-        <div style="font-size:12px;letter-spacing:1.5px;color:var(--lime);font-weight:700">TEST DI SETTEMBRE 2026</div>
-        <div style="font-size:22px;font-weight:800;margin-top:2px">58 agonisti testati</div>
-        <div style="font-size:14px;color:#CFE3D2;margin-top:2px">42 maschi · 16 femmine · 10–18 anni</div>
+    <div class="tema"><div class="wrap"><p id="tQ"></p><div class="grande" id="tT"></div></div></div>
+    <div class="wrap">
+      <div class="duo">
+        <a class="tasto vt" href="https://cts-visual-training.vercel.app/" target="_blank" rel="noopener"><svg class="i occhio" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="pupilla" cx="12" cy="12" r="3"/></svg><span><b>Visual training</b><small>Stimoli e metronomo</small></span></a>
+        <button class="tasto tm" id="apriTimer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14V9.500M9.5 2.500h5M12 2.500V6"/></svg><span><b>Timer</b><small>Intervalli e cronometro</small></span></button>
       </div>
-
-      <h2>Giudizio complessivo</h2>
-      <div class="card">
-        <div style="display:flex;height:34px;border-radius:8px;overflow:hidden;font-weight:800;font-size:14px">
-          <div style="flex:7;background:#63BE7B;display:flex;align-items:center;justify-content:center">7</div>
-          <div style="flex:21;background:#FFEB84;display:flex;align-items:center;justify-content:center">21</div>
-          <div style="flex:24;background:#FCAA5B;display:flex;align-items:center;justify-content:center">24</div>
-          <div style="flex:6;background:#F8696B;display:flex;align-items:center;justify-content:center">6</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:#4A5A50;margin-top:6px">
-          <span>Ottimo</span><span>Buono</span><span>Sufficiente</span><span>Scarso</span>
-        </div>
-        <p class="note" style="margin:8px 0 0">I livelli sono tarati su questo gruppo: dicono chi sta meglio o peggio dentro al circolo e servono a misurare i progressi a gennaio e maggio.</p>
-      </div>
-
-      <h2>Due priorità per tutti</h2>
-      <div class="card" style="border-left:6px solid var(--terra)">
-        <h3>1 · Flessibilità nei maschi</h3>
-        <div style="display:flex;gap:10px;margin:6px 0 10px">
-          <div style="flex:1;background:#FBE3DF;border-radius:10px;padding:10px;text-align:center">
-            <div style="font-size:24px;font-weight:800;color:var(--terra)">19 / 42</div>
-            <div style="font-size:12px">maschi non arrivano alle punte</div></div>
-          <div style="flex:1;background:var(--pale);border-radius:10px;padding:10px;text-align:center">
-            <div style="font-size:24px;font-weight:800;color:var(--dark)">3 / 16</div>
-            <div style="font-size:12px">ragazze non arrivano alle punte</div></div>
-        </div>
-        <p style="margin:0;font-size:15px"><b>Cosa fare:</b> 8-10 minuti di mobilità della catena posteriore in <b>ogni</b> attivazione, non solo nella giornata dedicata. La flessibilità non è legata alle altre capacità: va allenata a parte e con costanza.</p>
-      </div>
-      <div class="card" style="border-left:6px solid var(--terra)">
-        <h3>2 · Cambi di direzione</h3>
-        <div style="background:#FBE3DF;border-radius:10px;padding:10px;text-align:center;margin:6px 0 10px">
-          <div style="font-size:24px;font-weight:800;color:var(--terra)">40 / 56</div>
-          <div style="font-size:12px">perdono 2,51″ o più tra navetta 5×4 e sprint 20 m (mediana 2,70″)</div></div>
-        <p style="margin:0;font-size:15px"><b>Cosa fare:</b> nelle giornate di velocità, priorità a frenata in 2-3 appoggi, split-step su stimolo e navette in open/neutral, più che allo sprint in linea. I ragazzi corrono bene dritti ma perdono tempo nelle ripartenze.</p>
-        <p class="note" style="margin:8px 0 0">Prima di gennaio: verificare che il tocco a terra nella navetta sia eseguito da tutti nello stesso modo.</p>
-      </div>
-
-      <h2>Cosa dicono i dati</h2>
-      <div class="card">
-        <h3>Le capacità viaggiano insieme</h3>
-        <p style="margin:0;font-size:15px">Al netto di età e sesso, salto, lancio, sprint, navette e beep test sono fortemente collegati: chi è sviluppato lo è in tutto, chi è indietro lo è in tutto. Per i più deboli serve <b>sviluppo generale</b> (corpo libero, coordinazione, corsa), non inseguire il singolo test.</p>
-      </div>
-      <div class="card">
-        <h3>12-13 anni: attenzione alla crescita</h3>
-        <p style="margin:0;font-size:15px">In questa fascia 11 ragazzi su 16 sono tra sufficiente e scarso: i risultati sono poco omogenei da un test all'altro, tipico degli anni del picco di crescita. Meno impatti e salti ripetuti, più tecnica e mobilità, e giudizi da leggere con cautela.</p>
-      </div>
-
-      <h2>Cosa lavorare nei temi della rotazione</h2>
-      <div class="card" style="padding:4px 14px">
-        <div class="anrow"><b>VELOCITÀ</b><span>Frenate, split-step su stimolo, navette open e neutral. Cambi di direzione prima dello sprint in linea.</span></div>
-        <div class="anrow"><b>COORDINAZIONE / RITMO</b><span>Inserire 8-10′ di mobilità posteriore. Appoggi e ritmo nei cambi di direzione.</span></div>
-        <div class="anrow"><b>FORZA</b><span>Corpo libero, salti e lanci per chi è indietro. Nei 12-13 anni ridurre i balzi ripetuti e curare la tecnica.</span></div>
-        <div class="anrow"><b>RESISTENZA</b><span>Intermittente come da programma; più volume per chi ha beep test o navetta 8×6 bassi.</span></div>
-        <div class="anrow"><b>GIOCHI</b><span>Preferire giochi con frenate e ripartenze (ruba-coda, palla avvelenata, inseguimenti).</span></div>
-      </div>
-
-      <h2>Da recuperare</h2>
-      <div class="card">
-        <ul style="margin:0;padding-left:20px;font-size:15px">
-          <li><b>Navetta 8×6:</b> 5 atleti</li>
-          <li><b>Beep test:</b> 5 atleti</li>
-          <li><b>Lancio e navetta 5×4:</b> 2 atleti · <b>salto e sprint:</b> 1 atleta</li>
-        </ul>
-        <p class="note" style="margin:8px 0 0">Nomi nel file Excel su Drive. A gennaio aggiungere l'<b>altezza da seduti</b>: con altezza, peso ed età si stima quanto ogni ragazzo è vicino al picco di crescita.</p>
-      </div>
-      <p class="note">Analisi di gruppo, senza nomi: questa app è raggiungibile con un link. Risultati individuali e report degli atleti restano su Drive.</p>
-    </div>
-
-    <div id="testVa" class="hidden">
-    <h2>Valuta un risultato</h2>
-    <div class="card">
-      <div class="dsel" style="flex-wrap:wrap">
-        <select id="tsel" style="flex:1 1 100%;padding:10px;border:2px solid var(--line);border-radius:10px;font-size:15px;font-weight:700"></select>
-      </div>
-      <div class="dsel" id="ssel"></div>
-      <div class="dsel" id="bsel" style="flex-wrap:wrap"></div>
-      <input id="tval" type="number" step="0.01" inputmode="decimal" placeholder="Risultato"
-        style="width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font-size:18px;font-weight:700;margin-top:8px">
-      <div id="tout" style="margin-top:12px"></div>
-    </div>
-    <h2>Tabella riferimenti</h2>
-    <div id="reftab"></div>
-    <p class="note">Soglie tarate sui test di settembre 2026 (58 agonisti del circolo): circa un quarto degli atleti per livello, per età e sesso. Sit and reach con lo zero sulla punta dei piedi (valori negativi = non si arriva alle punte). Il file Excel completo è su Drive.</p>
+      <div class="settnav"><button id="wPrev" aria-label="Settimana precedente"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="wTit"></b><button id="wNext" aria-label="Settimana successiva"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="giorni" id="giorni" role="group" aria-label="Scegli il giorno"></div>
+      <div class="seg" id="tipo" style="margin-top:8px"></div>
+      <div class="gruppi" id="gruppi"></div>
+      <div id="lavoro"></div>
+      <div id="plusG"></div>
     </div>
   </section>
 
-  <!-- LIVELLI -->
-  <section id="tab-liv" class="hidden">
+  <section id="tab-prog" class="hidden"><div class="wrap">
+    <h2 style="margin-top:22px">Le prossime cinque settimane</h2>
+    <p class="sotto">Ogni settimana ha tutti e cinque i temi, cambia il giorno. Tocca una casella per vedere gli esercizi.</p>
+    <div id="grid" style="margin-top:12px"></div>
+    <button class="mini" id="fixweek" style="margin-top:10px">Correggi la settimana in corso</button>
     <h2>Livelli e fasce d'età</h2>
     <div id="levels"></div>
-    <p class="note">Il sistema animali FITP vale per la scuola tennis. Gli agonisti seguono le categorie Under: stessi macro argomenti, contenuti più strutturati e orientati ai tornei. Si cambia livello per competenze acquisite, non per età anagrafica.</p>
-  </section>
+    <p class="nota">Il sistema animali FITP vale per la scuola tennis. Gli agonisti seguono le categorie Under: stessi macro argomenti, contenuti più strutturati e orientati ai tornei. Si cambia livello per competenze acquisite, non per età anagrafica.</p>
+  </div></section>
 
-</div>
+  <section id="tab-plus" class="hidden"><div class="wrap">
+    <h2 style="margin-top:22px">Corsi Plus agonisti</h2>
+    <a class="btn" id="plusLink" target="_blank" rel="noopener">Apri l'app Corsi Plus</a>
+    <p class="nota" style="margin-top:8px">Lì trovi i nomi degli iscritti, le riserve e le presenze.</p>
+    <div id="plusTabs"></div>
+    <h2>Struttura di ogni seduta</h2>
+    <div class="carta righe" style="padding:4px 16px"><div><b>Iniziale</b>Mobilità</div><div><b>Centrale</b>Il tema del modulo</div><div><b>Finale</b>Stretching</div></div>
+    <p class="nota">I moduli cambiano orario ogni giorno e ogni settimana, in un ciclo di 3: chi viene sempre lo stesso giorno alla stessa ora li fa tutti. Forza ha massimo 5 posti. Venerdì alle 17:30 sempre calcettone.</p>
+  </div></section>
 
-<nav>
-  <button data-tab="oggi" class="on">OGGI</button>
-  <button data-tab="rot">ROTAZIONE</button>
-  <button data-tab="plus">PLUS</button>
-  <button data-tab="test">TEST</button>
-  <button data-tab="liv">LIVELLI</button>
-</nav>
+  <section id="tab-test" class="hidden"><div class="wrap">
+    <div class="seg" id="testSub"><button data-v="va" class="on">Valuta un risultato</button><button data-v="an">Analisi del gruppo</button></div>
+    <div id="testVa">
+      <label class="etic" for="tsel">Test</label><select id="tsel" class="campoin"></select>
+      <div class="seg" id="ssel" style="margin-top:10px"></div>
+      <span class="etic">Età</span><div class="fasce" id="bsel"></div>
+      <label class="etic" for="tval" id="tvalL">Risultato</label>
+      <input id="tval" class="campoin" inputmode="decimal" autocomplete="off" placeholder="0">
+      <div id="tout" aria-live="polite"></div>
+      <h2>Riferimenti</h2>
+      <div id="reftab"></div>
+      <p class="nota">Soglie tarate sui test di settembre 2026 (58 agonisti del circolo): circa un quarto degli atleti per livello, per età e sesso. Sit and reach con lo zero sulla punta dei piedi: valori negativi, non si arriva alle punte. Il file Excel completo è su Drive.</p>
+    </div>
+    <div id="testAn" class="hidden">
+      <h2>58 agonisti testati a settembre 2026</h2><p class="sotto">42 maschi e 16 femmine, da 10 a 18 anni.</p>
+      <div class="carta" style="margin-top:12px"><h3>Giudizio complessivo</h3>
+        <div class="pila" role="img" aria-label="7 ottimo, 21 buono, 24 sufficiente, 6 scarso"><div class="l1" style="flex:7">7</div><div class="l2" style="flex:21">21</div><div class="l3" style="flex:24">24</div><div class="l4" style="flex:6">6</div></div>
+        <div class="leg"><span class="l1"><i></i>Ottimo</span><span class="l2"><i></i>Buono</span><span class="l3"><i></i>Sufficiente</span><span class="l4"><i></i>Scarso</span></div>
+        <p class="sotto">I livelli sono tarati su questo gruppo: dicono chi sta meglio o peggio dentro al circolo e servono a misurare i progressi a gennaio e maggio.</p></div>
+      <h2>Due priorità per tutti</h2>
+      <div class="carta"><h3>Flessibilità nei maschi</h3><div class="dato"><div><b>19 su 42</b><span>maschi non arrivano alle punte</span></div><div><b class="ok">3 su 16</b><span>ragazze non arrivano alle punte</span></div></div>
+        <p>8-10 minuti di mobilità della catena posteriore in <b>ogni</b> attivazione, non solo nella giornata dedicata. La flessibilità non è legata alle altre capacità: va allenata a parte e con costanza.</p></div>
+      <div class="carta"><h3>Cambi di direzione</h3><div class="dato"><div><b>40 su 56</b><span>perdono 2,51″ o più tra navetta 5×4 e sprint 20 m (mediana 2,70″)</span></div></div>
+        <p>Nelle giornate di velocità, priorità a frenata in 2-3 appoggi, split-step su stimolo e navette in open/neutral, più che allo sprint in linea. I ragazzi corrono bene dritti ma perdono tempo nelle ripartenze.</p>
+        <p class="nota">Prima di gennaio: verificare che il tocco a terra nella navetta sia eseguito da tutti nello stesso modo.</p></div>
+      <h2>Cosa dicono i dati</h2>
+      <div class="carta"><h3>Le capacità viaggiano insieme</h3><p>Al netto di età e sesso, salto, lancio, sprint, navette e beep test sono fortemente collegati: chi è sviluppato lo è in tutto, chi è indietro lo è in tutto. Per i più deboli serve <b>sviluppo generale</b> (corpo libero, coordinazione, corsa), non inseguire il singolo test.</p></div>
+      <div class="carta"><h3>12-13 anni: attenzione alla crescita</h3><p>In questa fascia 11 ragazzi su 16 sono tra sufficiente e scarso: i risultati sono poco omogenei da un test all'altro, tipico degli anni del picco di crescita. Meno impatti e salti ripetuti, più tecnica e mobilità, e giudizi da leggere con cautela.</p></div>
+      <h2>Cosa lavorare in ogni tema</h2><div class="carta righe" style="padding:4px 16px" id="perTema"></div>
+      <h2>Da recuperare</h2>
+      <div class="carta"><p><b>Navetta 8×6:</b> 5 atleti<br><b>Beep test:</b> 5 atleti<br><b>Lancio e navetta 5×4:</b> 2 atleti<br><b>Salto e sprint:</b> 1 atleta</p>
+        <p class="nota">Nomi nel file Excel su Drive. A gennaio aggiungere l'<b>altezza da seduti</b>: con altezza, peso ed età si stima quanto ogni ragazzo è vicino al picco di crescita.</p></div>
+      <p class="nota">Analisi di gruppo, senza nomi: questa app è raggiungibile con un link. Risultati individuali e report degli atleti restano su Drive.</p>
+    </div>
+  </div></section>
+</main>
+<div id="msg" role="status"></div>
+<dialog id="dlg"></dialog>
+<div id="timer" class="hidden" role="dialog" aria-modal="true" aria-label="Timer"></div>
+<nav aria-label="Sezioni"><div class="wrap">
+  <button data-tab="oggi" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.500h6V4M8.5 11l1.5 1.500L13 9.500M8.5 16.500h6"/></svg>Oggi</button>
+  <button data-tab="prog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programma</button>
+  <button data-tab="plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 6c4 3.5 4 8.5 0 12M18.5 6c-4 3.5-4 8.5 0 12" fill="none"/></svg>Plus</button>
+  <button data-tab="test"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zM10 20V5h4v15zM16 20v-6h4v6z"/></svg>Test</button>
+</div></nav>
 
 <script>
 /* ---------- DATI ---------- */
@@ -483,284 +483,221 @@ function currentWeekLetter(){
   const diff = Math.round((thisMon - anchor)/(7*24*3600*1000));
   return WEEKS[((diff % 5)+5)%5];
 }
-let selLevel = store.get("level","cerbiatto");
-let selTipo  = store.get("tipo","scuola");
-let selDayIdx = null; // null = oggi
-
-function todayDayIdx(){
-  const dow = (new Date().getDay()+6)%7; // lun=0 .. dom=6
-  return dow <= 4 ? dow : null; // weekend -> nessun giorno
-}
-
-/* ---------- RENDER ---------- */
-const fmt = new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long"});
-document.getElementById("dateline").textContent =
-  fmt.format(new Date()).replace(/^./,c=>c.toUpperCase());
-
-function themeFor(dayIdx){
-  return THEMES[ GRID[currentWeekLetter()][dayIdx] ];
-}
-
-function renderDaySelector(){
-  const el = document.getElementById("dsel");
-  const t = todayDayIdx();
-  el.innerHTML = DAYS.map((d,i)=>{
-    const active = (selDayIdx===null ? i===t : i===selDayIdx);
-    return `<button data-d="${i}" class="${active?"on":""}">${d}</button>`;
-  }).join("");
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    selDayIdx = +b.dataset.d; renderAll();
-  });
-}
-
-function renderHero(){
-  const t = todayDayIdx();
-  const idx = selDayIdx===null ? t : selDayIdx;
-  const wk = currentWeekLetter();
-  const lab = document.getElementById("herolab");
-  const meta = document.getElementById("herometa");
-  if(idx===null){
-    lab.textContent = "OGGI NON SI LAVORA";
-    document.getElementById("herotheme").textContent = "Weekend";
-    meta.textContent = "Gli allenamenti vanno dal lunedì al venerdì.";
-  } else {
-    const isToday = (selDayIdx===null || selDayIdx===t);
-    lab.textContent = isToday ? "OGGI SI LAVORA SU" : DAYS[idx]+" SI LAVORA SU";
-    document.getElementById("herotheme").textContent = THEMES[GRID[wk][idx]];
-    meta.textContent = "Stesso tema per tutti i gruppi · contenuti diversi per età";
-  }
-  document.getElementById("heroweek").textContent = "Settimana "+wk;
-}
-
-function renderChips(){
-  const ts = document.getElementById("tiposel");
-  ts.innerHTML = [["scuola","SCUOLA TENNIS"],["agonisti","AGONISTI"]].map(([k,l])=>
-    `<button data-t="${k}" class="${k===selTipo?"on":""}">${l}</button>`).join("");
-  ts.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    selTipo = b.dataset.t; store.set("tipo",selTipo); renderAll();
-  });
-}
-
-function renderExercises(){
-  const box = document.getElementById("exercises");
-  const t = todayDayIdx();
-  const idx = selDayIdx===null ? t : selDayIdx;
-  const wk = currentWeekLetter();
-
-  if(idx===null){
-    document.getElementById("titGruppo").textContent = "Cosa si fa lunedì";
-    box.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px">
-      <b style="color:var(--terra)">Oggi non c'è allenamento.</b>
-      <div style="margin-top:6px;font-size:15px">Si lavora dal lunedì al venerdì.
-      Lunedì il tema sarà <b>${THEMES[GRID[wk][0]]}</b>.</div>
-      <div style="margin-top:6px;font-size:14px;color:#4A5A50">Tocca un giorno qui sopra per vedere gli esercizi.</div></div>`;
-    return;
-  }
-
-  const theme = THEMES[GRID[wk][idx]];
-  const isToday = (selDayIdx===null || selDayIdx===t);
-  document.getElementById("titGruppo").textContent =
-    (isToday ? "Cosa si fa oggi" : "Cosa si fa " + DAYS[idx].toLowerCase()) + " · " + theme;
-
-  const gruppi = LEVELS.filter(l=>l.tipo===selTipo);
-  let html = gruppi.map(l=>{
-    const list = (EX[theme]||{})[l.id]||[];
-    return `<div class="fcard"><h4>${l.nome} <em>${l.eta} anni</em></h4>
-      <ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
-  }).join("");
-
-  if(theme==="VELOCITÀ"){
-    html += `<div class="fcard vtcard"><h4>VISUAL TRAINING <em>da inserire quando possibile</em></h4></div>`;
-    html += gruppi.map(l=>
-      `<div class="fcard vtcard"><h4>${l.nome}</h4>
-       <ul>${(VISUAL[l.id]||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
-  }
-  box.innerHTML = html;
-}
-
-function renderGrid(){
-  const wk = currentWeekLetter();
-  const t = todayDayIdx();
-  let h = `<table><tr><th></th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr>`;
-  WEEKS.forEach(w=>{
-    h += `<tr class="${w===wk?"now":""}"><td class="wk">${w}</td>`;
-    GRID[w].forEach((ti,i)=>{
-      const hot = (w===wk && i===t) ? "today":"";
-      h += `<td class="${hot}">${THEMES[ti].replace(" / ","/<br>")}</td>`;
-    });
-    h += `</tr>`;
-  });
-  h += `</table>`;
-  document.getElementById("grid").innerHTML = h;
-  document.getElementById("gridnote").textContent =
-    "Siamo nella settimana "+wk+". La riga evidenziata è quella in corso.";
-}
-
-function renderLevels(){
-  const box = document.getElementById("levels");
-  let h = "";
-  [["scuola","SCUOLA TENNIS"],["agonisti","AGONISTI"]].forEach(([t,lab])=>{
-    h += `<div style="background:var(--terra);color:#fff;border-radius:10px;padding:8px 12px;
-      font-weight:800;font-size:15px;letter-spacing:1px;margin:14px 0 8px">${lab}</div>`;
-    h += LEVELS.filter(l=>l.tipo===t).map(l=>
-      `<div class="card"><h3>${l.nome} · ${l.eta} anni</h3>
-       <div style="font-size:15px"><b>${l.fase}</b></div></div>`).join("");
-  });
-  box.innerHTML = h;
-}
-
-function renderPlusToday(){
-  const t = todayDayIdx();
-  const idx = selDayIdx===null ? t : selDayIdx;
-  const box = document.getElementById("plusToday");
-  const tit = document.getElementById("titPlus");
-  if(idx===null){
-    tit.style.display = "none";
-    box.innerHTML = "";
-    return;
-  }
-  const isToday = (selDayIdx===null || selDayIdx===t);
-  tit.style.display = "";
-  tit.textContent = isToday ? "Corsi Plus di oggi" : "Corsi Plus di " + DAYS[idx].toLowerCase();
-  box.innerHTML = `<div class="steps">` + PLUS[idx].map((m,i)=>
-    `<div class="step" style="display:flex;align-items:center;gap:10px">
-       <span style="background:var(--dark);color:#fff;border-radius:8px;padding:6px 9px;font-weight:800;font-size:13px;white-space:nowrap">${SLOTS[i]}</span>
-       <b style="font-size:16px;color:${m==="CALCETTONE"?"var(--terra)":"var(--dark)"}">${m}</b>
-       ${m==="FORZA"?'<span style="font-size:12px;color:#4A5A50">max 5</span>':""}
-     </div>`).join("") + `</div>`;
-}
-
-function renderPlusLink(){
-  const el = document.getElementById("plusLinkTop");
-  if(!el) return;
-  el.innerHTML = `
-    <a href="${PLUS_APP_URL}" target="_blank" rel="noopener"
-       style="display:block;background:var(--terra);color:#fff;text-decoration:none;
-       border-radius:14px;padding:20px 16px;text-align:center;margin:4px 0 12px;
-       box-shadow:0 4px 14px rgba(196,85,59,.35)">
-       <span style="display:block;font-size:12px;letter-spacing:2px;font-weight:700;opacity:.9">APP ISCRIZIONI ATLETI</span>
-       <span style="display:block;font-size:24px;font-weight:800;margin-top:4px">APRI I CORSI PLUS →</span>
-    </a>
-    <p class="note" style="margin-top:-6px">È la stessa app che usano i ragazzi: iscritti, riserve e riepilogo.</p>`;
-}
-
-function plusTable(P, evidenziaOggi){
-  let h = `<table><tr><th></th>${SLOTS.map(s=>`<th>${s.replace(" – ","<br>")}</th>`).join("")}</tr>`;
-  const t = evidenziaOggi ? todayDayIdx() : null;
-  DAYS.forEach((d,i)=>{
-    h += `<tr class="${i===t?"now":""}"><td class="wk" style="font-size:13px">${d}</td>`;
-    P[i].forEach(m=>{
-      const cal = m==="CALCETTONE";
-      h += `<td style="${cal?"background:#C4553B;color:#fff;border-color:#C4553B":""}">${m}</td>`;
-    });
-    h += `</tr>`;
-  });
-  return h + `</table>`;
-}
-function renderPlusWeek(){
-  const mon = mondayOf(new Date());
-  const next = new Date(mon); next.setDate(next.getDate()+7);
-  const f = new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short"});
-  document.getElementById("plusWeekTit").textContent = "Questa settimana · dal "+f.format(mon)+" · ciclo "+(plusCiclo(mon)+1)+"/3";
-  document.getElementById("plusNextTit").textContent = "Prossima settimana · dal "+f.format(next)+" · ciclo "+(plusCiclo(next)+1)+"/3";
-  document.getElementById("plusWeek").innerHTML = plusTable(PLUS, true);
-  document.getElementById("plusNext").innerHTML = plusTable(plusSettimana(next), false);
-}
-
-/* ---- TEST ---- */
-let selTest = TESTS[0].n, selBand = 2, selSex = "M";
-function renderTestUI(){
-  const sel = document.getElementById("tsel");
-  if(!sel.options.length){
-    sel.innerHTML = TESTS.map(t=>`<option value="${t.n}">${t.n} (${t.u})</option>`).join("");
-    sel.onchange = ()=>{ selTest = sel.value; calcTest(); renderRefTable(); };
-  }
-  const sx = document.getElementById("ssel");
-  sx.innerHTML = [["M","MASCHI"],["F","FEMMINE"]].map(([k,l])=>
-    `<button data-s="${k}" class="${k===selSex?"on":""}">${l}</button>`).join("");
-  sx.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    selSex = b.dataset.s; renderTestUI(); calcTest(); renderRefTable();
-  });
-  const bs = document.getElementById("bsel");
-  bs.innerHTML = BANDS.map((b,i)=>
-    `<button data-b="${i}" class="${i===selBand?"on":""}">${b}</button>`).join("");
-  bs.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    selBand = +b.dataset.b; renderTestUI(); calcTest(); renderRefTable();
-  });
-  document.getElementById("tval").oninput = calcTest;
-}
-function calcTest(){
-  const v = parseFloat(document.getElementById("tval").value.replace(",","."));
-  const out = document.getElementById("tout");
-  if(isNaN(v)){ out.innerHTML=""; return; }
-  const lvl = valuta(selTest, selBand, v, selSex);
-  const L = LIV[lvl-1];
-  out.innerHTML = `<div style="background:${L.c};border-radius:12px;padding:16px;text-align:center">
-     <div style="font-size:13px;font-weight:700;opacity:.75">LIVELLO ${L.n}</div>
-     <div style="font-size:28px;font-weight:800">${L.l}</div>
-     <div style="font-size:13px;margin-top:4px">${selTest} · ${BANDS[selBand]} anni · ${selSex==="M"?"maschi":"femmine"}</div></div>`;
-}
-function renderRefTable(){
-  const s = REF[selSex][selTest][selBand];
-  const t = TESTS.find(x=>x.n===selTest);
-  const seg = t.verso==="alto" ? "almeno" : "entro";
-  let h = `<div class="card"><h3>${selTest} · ${BANDS[selBand]} anni · ${selSex==="M"?"maschi":"femmine"}</h3>
-    <div style="font-size:13px;color:#4A5A50;margin-bottom:8px">${t.verso==="alto"?"Più alto è meglio":"Più basso è meglio"}</div>`;
-  LIV.forEach((L,i)=>{
-    const val = i<3 ? `${seg} ${s[i]} ${t.u}` : (t.verso==="alto"?`sotto ${s[2]} ${t.u}`:`oltre ${s[2]} ${t.u}`);
-    h += `<div style="display:flex;align-items:center;gap:10px;margin:6px 0">
-      <span style="background:${L.c};width:34px;height:34px;border-radius:8px;display:inline-flex;
-        align-items:center;justify-content:center;font-weight:800">${L.n}</span>
-      <b style="flex:1">${L.l}</b><span style="font-size:15px">${val}</span></div>`;
-  });
-  h += `</div>`;
-  document.getElementById("reftab").innerHTML = h;
-}
-
-function renderAll(){
-  renderDaySelector(); renderHero(); renderChips(); renderExercises(); renderGrid();
-  renderPlusToday(); renderPlusWeek(); renderPlusLink(); renderLevels();
-}
-
-/* correzione settimana */
-document.getElementById("fixweek").onclick = ()=>{
-  const cur = currentWeekLetter();
-  const v = prompt("In quale settimana siamo davvero? (A, B, C, D o E)", cur);
-  if(!v) return;
-  const L = v.trim().toUpperCase();
-  if(!WEEKS.includes(L)){ alert("Scrivi solo A, B, C, D o E."); return; }
-  // sposta l'ancora in modo che questa settimana corrisponda alla lettera scelta
-  const thisMon = mondayOf(new Date());
-  const shift = WEEKS.indexOf(L);
-  const newAnchor = new Date(thisMon);
-  newAnchor.setDate(newAnchor.getDate() - shift*7);
-  store.set("anchor", newAnchor.toISOString().slice(0,10));
-  renderAll();
+/* ---------- STATO ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const nm=m=>m.charAt(0)+m.slice(1).toLowerCase();
+const mk=m=>"m-"+m.replace("À","A");
+const GG=["Lun","Mar","Mer","Gio","Ven"], GGL=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì"];
+const oggiIdx=(new Date().getDay()+6)%7, WEEKEND=oggiIdx>4;
+let off=WEEKEND?1:0, giorno=WEEKEND?0:oggiIdx;          // settimana (0 = in corso) e giorno mostrati
+let tipo=store.get("tipo","scuola"), gruppo={scuola:store.get("gr_scuola","cerbiatto"),agonisti:store.get("gr_agonisti","u14")};
+const lun=o=>{ const d=mondayOf(new Date()); d.setDate(d.getDate()+7*o); return d; };
+const data=(o,g)=>{ const d=lun(o); d.setDate(d.getDate()+g); return d; };
+const lettera=o=>WEEKS[(((WEEKS.indexOf(currentWeekLetter())+o)%5)+5)%5];
+const tema=(o,g)=>THEMES[GRID[lettera(o)][g]];
+const fL=new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long"}), fM=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"long"}), fC=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"numeric"});
+const isoL=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+/* indicazioni emerse dai test di settembre 2026 */
+const DAI_TEST={
+  "VELOCITÀ":"Frenate, split-step su stimolo, navette open e neutral. Cambi di direzione prima dello sprint in linea.",
+  "COORDINAZIONE / RITMO":"Inserire 8-10′ di mobilità posteriore. Appoggi e ritmo nei cambi di direzione.",
+  "FORZA":"Corpo libero, salti e lanci per chi è indietro. Nei 12-13 anni ridurre i balzi ripetuti e curare la tecnica.",
+  "RESISTENZA":"Intermittente come da programma; più volume per chi ha beep test o navetta 8×6 bassi.",
+  "GIOCHI":"Preferire giochi con frenate e ripartenze (ruba-coda, palla avvelenata, inseguimenti)."
 };
 
-/* tabs */
-document.querySelectorAll("nav button").forEach(b=>{
-  b.onclick = ()=>{
-    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");
-    ["oggi","rot","plus","test","liv"].forEach(t=>{
-      document.getElementById("tab-"+t).classList.toggle("hidden", t!==b.dataset.tab);
-    });
-    window.scrollTo(0,0);
-  };
-});
+let msgT; function msg(t,err){ clearTimeout(msgT); $("msg").innerHTML=`<div class="msg ${err?"err":""}">${esc(t)}</div>`; msgT=setTimeout(()=>$("msg").innerHTML="",4000); }
 
-document.querySelectorAll("#testSub button").forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll("#testSub button").forEach(x=>x.classList.toggle("on", x===b));
-    document.getElementById("testAn").classList.toggle("hidden", b.dataset.v!=="an");
-    document.getElementById("testVa").classList.toggle("hidden", b.dataset.v!=="va");
+/* ---------- ISCRITTI AI PLUS (solo numeri, senza nomi) ---------- */
+const SB="https://aohwnplncgdjwuezepkq.supabase.co/rest/v1/", SBK="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvaHducGxuY2dkand1ZXplcGtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3OTM5NjcsImV4cCI6MjEwNTM2OTk2N30.sQejsqSlwzKsJ9KSmq4IoWtTit3IHhTN8dMJDuS2Ihs";
+const POSTI={"FORZA":5,"VELOCITÀ":8,"RESISTENZA":8,"CALCETTONE":10};
+const chiave=o=>lun(o).toISOString().slice(0,10);        // stessa chiave dell'app Corsi Plus
+const ISC={};
+async function caricaIsc(o){
+  const k=chiave(o), h={headers:{apikey:SBK,Authorization:"Bearer "+SBK}};
+  try{
+    const [a,b]=await Promise.all([fetch(SB+"iscrizioni?week_key=eq."+k+"&select=day,slot",h),fetch(SB+"corsi_annullati?week_key=in.("+encodeURIComponent(`"${k}","*"`)+")&select=day,slot",h)]);
+    if(!a.ok||!b.ok) throw 0;
+    ISC[k]={n:await a.json(),off:await b.json()};
+  }catch(e){ if(!ISC[k]) ISC[k]={errore:true}; }
+  renderPlusG(); renderPlusTabs();
+}
+function posti(o,g,s,mod){
+  const d=ISC[chiave(o)]; if(!d||d.errore) return null;
+  if(d.off.some(x=>x.day===g&&x.slot===s)) return {off:true};
+  const n=d.n.filter(x=>x.day===g&&x.slot===s).length, c=POSTI[mod];
+  return {n:Math.min(n,c),c,ris:Math.max(0,n-c)};
+}
+
+/* ---------- OGGI ---------- */
+function renderOggi(){
+  const t=tema(off,giorno), eOggi=off===0&&giorno===oggiIdx;
+  $("tQ").textContent=(eOggi?"Oggi si lavora su":fL.format(data(off,giorno)).replace(/^./,c=>c.toUpperCase()));
+  $("tT").textContent=t==="COORDINAZIONE / RITMO"?"Coordinazione e ritmo":nm(t);
+  $("wTit").textContent=(off===0?"Questa settimana":off===1?"Prossima settimana":"Dal "+fM.format(lun(off)))+" ("+lettera(off)+")";
+  $("wPrev").disabled=off<=0; $("wNext").disabled=off>=4;
+  $("giorni").innerHTML=GG.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===giorno}" class="${i===giorno?"on ":""}${off===0&&i===oggiIdx?"oggi ":""}${off===0&&i<oggiIdx?"passato":""}"><span>${off===0&&i===oggiIdx?"Oggi":g}</span><b>${data(off,i).getDate()}</b></button>`).join("");
+  $("giorni").querySelectorAll("button").forEach(b=>b.onclick=()=>{ giorno=+b.dataset.g; renderOggi(); });
+  $("tipo").innerHTML=[["scuola","Scuola tennis"],["agonisti","Agonisti"]].map(([k,l])=>`<button data-t="${k}" class="${k===tipo?"on":""}">${l}</button>`).join("");
+  $("tipo").querySelectorAll("button").forEach(b=>b.onclick=()=>{ tipo=b.dataset.t; store.set("tipo",tipo); renderOggi(); });
+  const G=LEVELS.filter(l=>l.tipo===tipo), L=G.find(l=>l.id===gruppo[tipo])||G[0];
+  $("gruppi").innerHTML=G.map(l=>`<button data-l="${l.id}" class="${l===L?"on":""}">${nm(l.nome)}<small>${l.eta} anni</small></button>`).join("").replace(/fino a 12 anni/,"fino a 12");
+  $("gruppi").querySelectorAll("button").forEach(b=>b.onclick=()=>{ gruppo[tipo]=b.dataset.l; store.set("gr_"+tipo,b.dataset.l); renderOggi(); });
+  const es=(EX[t]||{})[L.id]||[], k="fatti_"+isoL(data(off,giorno))+"_"+L.id;
+  let F=[]; try{ F=JSON.parse(store.get(k,"[]")); }catch(e){}
+  $("lavoro").innerHTML=`<div class="capo"><h2>Esercizi</h2><button class="mini" id="cond">Condividi</button></div>
+    <div class="lista">${es.map((x,i)=>`<button data-i="${i}" class="${F.includes(i)?"fatto":""}" aria-pressed="${F.includes(i)}"><i></i><span>${x}</span></button>`).join("")}</div>
+    <div class="dai"><b>Dai test di settembre:</b> ${DAI_TEST[t]}</div>
+    <details class="vis" ${t==="VELOCITÀ"?"open":""}><summary>Esercizi di visual training da inserire<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><ul>${(VISUAL[L.id]||[]).map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
+  $("lavoro").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; F=F.includes(i)?F.filter(x=>x!==i):F.concat(i); store.set(k,JSON.stringify(F));
+    b.classList.toggle("fatto",F.includes(i)); b.setAttribute("aria-pressed",F.includes(i));
+  });
+  $("cond").onclick=async()=>{
+    const txt=`${fL.format(data(off,giorno))}: ${nm(t)}\n${nm(L.nome)} (${L.eta} anni)\n\n`+es.map(x=>"- "+x).join("\n")+`\n\nDai test: ${DAI_TEST[t]}`;
+    try{ if(navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); msg("Seduta copiata: incollala dove vuoi."); } }
+    catch(e){ if(e.name!=="AbortError") msg("Condivisione non riuscita su questo browser.",true); }
   };
-});
-renderLevels();
-renderTestUI();
-renderRefTable();
-renderAll();
+  renderPlusG();
+  if(!ISC[chiave(off)]&&off<2) caricaIsc(off);
+}
+function renderPlusG(){
+  const P=plusSettimana(lun(off))[giorno];
+  $("plusG").innerHTML=`<h2>Corsi Plus ${off===0&&giorno===oggiIdx?"di oggi":"di "+GGL[giorno].toLowerCase()}</h2>`+P.map((m,s)=>{
+    const p=posti(off,giorno,s,m);
+    return `<div class="pl ${mk(m)} ${p&&p.off?"off":""}"><span>${SLOTS[s].split(" ")[0]}</span><b>${nm(m)}</b><em class="${p&&!p.off&&p.n>=p.c?"pieno":""}">${!p?"max "+POSTI[m]:p.off?"annullato":p.n>=p.c?"completo"+(p.ris?", +"+p.ris:""):p.n+" su "+p.c}</em></div>`; }).join("");
+}
+$("wPrev").onclick=()=>{ off--; renderOggi(); }; $("wNext").onclick=()=>{ off++; renderOggi(); };
+
+/* ---------- PROGRAMMA ---------- */
+function renderProg(){
+  const br=t=>t==="COORDINAZIONE / RITMO"?"Coord. e ritmo":nm(t);
+  $("grid").innerHTML=`<table class="tab"><tr><th></th>${GG.map(d=>`<th scope="col">${d}</th>`).join("")}</tr>${[0,1,2,3,4].map(o=>`<tr class="${o===0?"ora":""}"><th scope="row"><b>${lettera(o)}</b>${fC.format(lun(o))}</th>${GG.map((_,g)=>`<td><button data-o="${o}" data-g="${g}" class="${o===0&&g===oggiIdx?"qui":""}">${br(tema(o,g))}</button></td>`).join("")}</tr>`).join("")}</table>`;
+  $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{ off=+b.dataset.o; giorno=+b.dataset.g; vai("oggi"); });
+  $("levels").innerHTML=[["scuola","Scuola tennis"],["agonisti","Agonisti"]].map(([t,l])=>`<p style="font-weight:750;margin:14px 0 6px">${l}</p><div class="carta" style="padding:2px 16px">${LEVELS.filter(x=>x.tipo===t).map(x=>`<div class="liv"><div><b>${nm(x.nome)}</b><span>${x.fase}</span></div><span>${x.eta} anni</span></div>`).join("")}</div>`).join("");
+}
+$("fixweek").onclick=()=>{
+  const d=$("dlg"), cur=currentWeekLetter();
+  d.innerHTML=`<div class="in"><h2>In che settimana siamo?</h2><p>Adesso l'app dice ${cur}. La correzione vale solo su questo telefono.</p><div class="fasce" style="margin-top:16px">${WEEKS.map(w=>`<button data-w="${w}" class="${w===cur?"on":""}" style="min-height:58px;font-size:22px">${w}</button>`).join("")}</div><div class="az"><button class="btn chiaro" data-w="">Lascia così</button></div></div>`;
+  d.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{ d.close(); const w=b.dataset.w; if(!w) return;
+    const a=lun(0); a.setDate(a.getDate()-WEEKS.indexOf(w)*7); store.set("anchor",isoL(a)); renderTutto(); msg("Ora siamo nella settimana "+w+"."); });
+  d.showModal();
+};
+
+/* ---------- PLUS ---------- */
+function renderPlusTabs(){
+  $("plusLink").href=PLUS_APP_URL;
+  $("plusTabs").innerHTML=[0,1].map(o=>{
+    const P=plusSettimana(lun(o)), e=(ISC[chiave(o)]||{}).errore;
+    return `<h2>${o?"Prossima settimana":"Questa settimana"}</h2><p class="sotto">Dal ${fM.format(lun(o))}, ciclo ${plusCiclo(lun(o))+1} di 3${e?". Iscritti non disponibili: controlla la connessione":""}</p><table class="tab pt"><tr><th></th>${SLOTS.map(s=>`<th scope="col">${s.split(" ")[0]}</th>`).join("")}</tr>${GG.map((g,i)=>`<tr><th scope="row">${g} ${data(o,i).getDate()}</th>${P[i].map((m,s)=>{ const p=posti(o,i,s,m); return `<td class="${mk(m)}"><div class="${o===0&&i===oggiIdx?"qui":""}">${nm(m)}<small>${p?p.off?"annullato":p.n+"/"+p.c+(p.ris?"+"+p.ris:""):""}</small></div></td>`; }).join("")}</tr>`).join("")}</table>`; }).join("");
+}
+
+/* ---------- TEST ---------- */
+const LT=["Ottimo","Buono","Sufficiente","Scarso"];
+let selTest=TESTS[0].n, selBand=2, selSex="M";
+const it=n=>String(+(+n).toFixed(2)).replace(".",",");
+function renderTest(){
+  const S=$("tsel"); if(!S.options.length){ S.innerHTML=TESTS.map(t=>`<option value="${t.n}">${t.n} (${t.u})</option>`).join(""); S.onchange=()=>{ selTest=S.value; $("tval").value=""; renderTest(); }; $("tval").oninput=esito; }
+  S.value=selTest;
+  const t=TESTS.find(x=>x.n===selTest); $("tvalL").textContent="Risultato in "+({cm:"centimetri",m:"metri",s:"secondi"}[t.u]);
+  $("ssel").innerHTML=[["M","Maschi"],["F","Femmine"]].map(([k,l])=>`<button data-s="${k}" class="${k===selSex?"on":""}">${l}</button>`).join("");
+  $("ssel").querySelectorAll("button").forEach(b=>b.onclick=()=>{ selSex=b.dataset.s; renderTest(); });
+  $("bsel").innerHTML=BANDS.map((b,i)=>`<button data-b="${i}" class="${i===selBand?"on":""}">${b}</button>`).join("");
+  $("bsel").querySelectorAll("button").forEach(b=>b.onclick=()=>{ selBand=+b.dataset.b; renderTest(); });
+  esito();
+}
+function esito(){
+  const t=TESTS.find(x=>x.n===selTest), s=REF[selSex][selTest][selBand], v=parseFloat($("tval").value.replace(",",".")), l=isNaN(v)?0:valuta(selTest,selBand,v,selSex);
+  $("tout").innerHTML=l?`<div class="esito l${l}"><b>${LT[l-1]}</b><p>${l>1?`Per arrivare a ${LT[l-2].toLowerCase()} ${t.verso==="alto"?"servono altri":"bisogna togliere"} ${it(Math.abs(s[l-2]-v))} ${t.u}.`:"È il livello più alto per la sua età."}</p></div>`:"";
+  $("reftab").innerHTML=`<div class="carta" style="padding:4px 16px">${LT.map((n,i)=>`<div class="rif l${i+1} ${l===i+1?"qui":""}"><i></i><span>${n}</span><span>${i<3?(t.verso==="alto"?"da ":"entro ")+it(s[i])+(t.verso==="alto"?" in su":""):(t.verso==="alto"?"sotto ":"oltre ")+it(s[2])} ${t.u}</span></div>`).join("")}</div>`;
+}
+$("perTema").innerHTML=THEMES.map(t=>`<div><b>${t==="COORDINAZIONE / RITMO"?"Coordinazione e ritmo":nm(t)}</b>${DAI_TEST[t]}</div>`).join("");
+document.querySelectorAll("#testSub button").forEach(b=>b.onclick=()=>{ document.querySelectorAll("#testSub button").forEach(x=>x.classList.toggle("on",x===b)); $("testVa").classList.toggle("hidden",b.dataset.v!=="va"); $("testAn").classList.toggle("hidden",b.dataset.v!=="an"); });
+
+/* ---------- TIMER ---------- */
+let audio=null, veglia=null, modo="int", T={l:20,r:20,n:8}, tick=null;
+try{ T=Object.assign(T,JSON.parse(store.get("timer","{}"))); }catch(e){}
+function suono(f,d){ try{ const o=audio.createOscillator(), g=audio.createGain(); o.type="square"; o.frequency.value=f; g.gain.setValueAtTime(.3,audio.currentTime); g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d); o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime+d); }catch(e){} }
+const tieni=()=>{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w=>veglia=w).catch(()=>{}); };
+const PRES=[[15,15,8,"Under 12, cerbiatto"],[20,20,8,"Under 14, coccodrillo"],[15,25,10,"Come in partita"],[30,30,6,"Punti lunghi"]];
+function chiudiTimer(){ clearInterval(tick); cancelAnimationFrame(tick); tick=null; $("timer").className="hidden"; document.body.style.overflow=""; if(veglia){ veglia.release().catch(()=>{}); veglia=null; } }
+const testaT=()=>`<div class="alto"><div class="seg"><button data-m="int" class="${modo==="int"?"on":""}">Intervalli</button><button data-m="cro" class="${modo==="cro"?"on":""}">Cronometro</button></div><button class="x" id="tX">Chiudi</button></div>`;
+function legaT(){ $("tX").onclick=chiudiTimer; $("timer").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ modo=b.dataset.m; modo==="int"?timerImposta():cronometro(); }); }
+function apriTimer(){ try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){} document.body.style.overflow="hidden"; modo==="int"?timerImposta():cronometro(); }
+$("apriTimer").onclick=apriTimer;
+function timerImposta(){
+  clearInterval(tick); $("timer").className="";
+  const tot=T.n*(T.l+T.r)-T.r;
+  $("timer").innerHTML=testaT()+`<div class="pres">${PRES.map((p,i)=>`<button data-p="${i}" class="${p[0]===T.l&&p[1]===T.r&&p[2]===T.n?"on":""}">${p[0]}″ / ${p[1]}″<small>${p[3]}</small></button>`).join("")}</div>`+
+    [["l","Lavoro",5,5,300,"″"],["r","Recupero",5,0,300,"″"],["n","Ripetizioni",1,1,60,""]].map(([k,l,s,a,z,u])=>`<div class="passo"><span>${l}</span><div><button data-k="${k}" data-s="${-s}" data-a="${a}" data-z="${z}" aria-label="Meno ${l.toLowerCase()}">−</button><b>${T[k]}${u}</b><button data-k="${k}" data-s="${s}" data-a="${a}" data-z="${z}" aria-label="Più ${l.toLowerCase()}">+</button></div></div>`).join("")+
+    `<p class="gi" style="margin:18px 0 auto">Durata ${Math.floor(tot/60)}′ ${String(tot%60).padStart(2,"0")}″</p><div class="basso"><button class="btn giallo" id="tVia">Via</button></div>`;
+  legaT();
+  $("timer").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ const p=PRES[+b.dataset.p]; T={l:p[0],r:p[1],n:p[2]}; store.set("timer",JSON.stringify(T)); timerImposta(); });
+  $("timer").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; T[k]=Math.min(+b.dataset.z,Math.max(+b.dataset.a,T[k]+ +b.dataset.s)); store.set("timer",JSON.stringify(T)); timerImposta(); });
+  $("tVia").onclick=corri;
+}
+function corri(){
+  tieni(); let fase="pronti", rip=1, resta=5, scade=Date.now()+5000, pausa=false;
+  const dis=()=>{
+    $("timer").className=fase==="lavoro"?"lavora":fase==="recupero"?"recupera":"";
+    $("timer").innerHTML=`<div class="alto"><span class="gi">${rip} di ${T.n}</span><button class="x" id="tX" style="margin-left:auto">Ferma</button></div><p class="fs">${{pronti:"Pronti",lavoro:"Lavoro",recupero:"Recupero"}[fase]}</p><div class="gt" id="gt" style="${resta>99?"font-size:44vw":""}">${resta}</div><div class="basso"><button class="btn giallo" id="tP">${pausa?"Riprendi":"Pausa"}</button><button class="btn chiaro" id="tS">Salta</button></div>`;
+    $("tX").onclick=()=>{ clearInterval(tick); timerImposta(); };
+    $("tP").onclick=()=>{ pausa=!pausa; if(!pausa) scade=Date.now()+resta*1000; $("tP").textContent=pausa?"Riprendi":"Pausa"; };
+    $("tS").onclick=()=>avanti();
+  };
+  const metti=(f,s)=>{ fase=f; resta=s; scade=Date.now()+s*1000; if(navigator.vibrate) navigator.vibrate(f==="lavoro"?[200]:[80,80,80]); suono(f==="lavoro"?1040:560,.5); dis(); };
+  const avanti=()=>{
+    if(fase==="pronti") metti("lavoro",T.l);
+    else if(fase==="lavoro"){
+      if(rip>=T.n){ clearInterval(tick); suono(1040,.9); if(navigator.vibrate) navigator.vibrate([200,100,200,100,400]); $("timer").className="";
+        $("timer").innerHTML=`<div class="fs" style="margin:auto;font-size:48px">Finito<p class="gi">${T.n} ripetizioni da ${T.l}″</p></div><div class="basso"><button class="btn giallo" id="tR">Ripeti</button><button class="btn chiaro" id="tE">Imposta</button></div>`;
+        $("tR").onclick=corri; $("tE").onclick=timerImposta; return; }
+      if(T.r) metti("recupero",T.r); else { rip++; metti("lavoro",T.l); }
+    } else { rip++; metti("lavoro",T.l); }
+  };
+  clearInterval(tick);
+  tick=setInterval(()=>{ if(pausa) return; const n=Math.max(0,Math.ceil((scade-Date.now())/1000)); if(n===resta) return; resta=n; if(n===0){ avanti(); return; } $("gt").textContent=n; if(n<=3) suono(780,.12); },100);
+  dis();
+}
+const CR={t0:0,acc:0,va:false,giri:[]};
+function cronometro(){
+  clearInterval(tick); $("timer").className="";
+  const f=ms=>{ const s=ms/1000, m=Math.floor(s/60); return (m?m+":"+(s%60<10?"0":""):"")+(s%60).toFixed(2).replace(".",","); };
+  const ora=()=>CR.acc+(CR.va?performance.now()-CR.t0:0);
+  const dis=()=>{
+    $("timer").innerHTML=testaT()+`<div class="gt cr" id="gt">${f(ora())}</div><div class="giri">${CR.giri.map((g,i)=>`<div><span>${i+1}. ${f(g)}</span><button class="x" data-v="${g}">Valuta</button></div>`).reverse().join("")}</div>
+      <div class="basso"><button class="btn ${CR.va?"rosso":"giallo"}" id="cA">${CR.va?"Stop":"Via"}</button><button class="btn chiaro" id="cB">${CR.va?"Prendi il tempo":"Azzera"}</button></div>`;
+    legaT();
+    $("cA").onpointerdown=e=>{ e.preventDefault(); if(CR.va){ CR.acc=ora(); CR.va=false; CR.giri.push(CR.acc); } else { CR.acc=0; CR.t0=performance.now(); CR.va=true; tieni(); } dis(); };
+    $("cA").onclick=e=>{ if(e.detail===0) $("cA").onpointerdown(e); };       // tastiera
+    $("cB").onclick=()=>{ if(CR.va) CR.giri.push(ora()); else { CR.acc=0; CR.giri=[]; } dis(); };
+    $("timer").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>valutaTempo(+b.dataset.v/1000));
+  };
+  tick=setInterval(()=>{ if(CR.va&&$("gt")) $("gt").textContent=f(ora()); },40);
+  dis();
+}
+function valutaTempo(s){
+  const d=$("dlg"), V=TESTS.filter(t=>t.u==="s");
+  d.innerHTML=`<div class="in"><h2>Che test era?</h2><p>${it(s)} secondi. Poi scegli sesso ed età.</p><div class="az">${V.map((t,i)=>`<button class="btn" data-i="${i}">${t.n}</button>`).join("")}<button class="btn chiaro" data-i="-1">Lascia così</button></div></div>`;
+  d.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{ d.close(); const t=V[+b.dataset.i]; if(!t) return; chiudiTimer(); selTest=t.n; $("testSub").querySelector("[data-v=va]").click(); vai("test"); $("tval").value=it(s); esito(); });
+  d.showModal();
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState!=="visible") return; if(!$("timer").classList.contains("hidden")) tieni(); else if(new Date().toDateString()!==AVVIO) location.reload(); else [0,1].forEach(caricaIsc); });
+
+/* ---------- NAVIGAZIONE E AVVIO ---------- */
+const AVVIO=new Date().toDateString();
+function vai(t){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  ["oggi","prog","plus","test"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==t));
+  if(t==="oggi") renderOggi(); window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>vai(b.dataset.tab));
+function renderTutto(){ renderOggi(); renderProg(); renderPlusTabs(); renderTest(); }
+$("dateline").textContent=fL.format(new Date()).replace(/^./,c=>c.toUpperCase());
+// pulizia delle spunte vecchie di oltre 30 giorni
+try{ const lim=isoL(new Date(Date.now()-30*86400000)); Object.keys(localStorage).forEach(k=>{ const m=k.match(/^fatti_(\d{4}-\d\d-\d\d)/); if(m&&m[1]<lim) localStorage.removeItem(k); }); }catch(e){}
+renderTutto(); [0,1].forEach(caricaIsc);
 </script>
 </body>
 </html>
