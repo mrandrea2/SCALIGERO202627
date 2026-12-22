@@ -6,18 +6,15 @@ e il **calendario dei corsi Plus**.
 
 ---
 
-**File da tenere insieme nel repository:** `index.html`, `archivo.woff2` (carattere), `logo.png`,
-le tre `icona-*.png`, `manifest.webmanifest`.
-
 ## Sezioni
 
 | Sezione | Cosa contiene |
 |---|---|
-| **Oggi** | Tema, esercizi del gruppo da spuntare e condividere, indicazioni dai test, Plus con posti occupati. Con le frecce si preparano le settimane successive |
-| **Programma** | Temi delle prossime 5 settimane con le date, livelli e fasce d'eta' |
-| **Plus** | Iscritti di questa settimana e della prossima (solo numeri, senza nomi) |
-| **Test** | Valutatore dei risultati e analisi del gruppo |
-| **Timer** | Intervalli lavoro/recupero e cronometro; un tempo preso si puo' valutare subito |
+| **OGGI** | Tema del giorno calcolato in automatico, esercizi del gruppo selezionato e corsi Plus della giornata |
+| **ROTAZIONE** | Griglia delle 5 settimane (A–E) con la settimana in corso evidenziata |
+| **PLUS** | Griglia settimanale dei corsi agonisti con la rotazione degli orari |
+| **TEST** | Valutatore dei risultati (1 Ottimo → 4 Scarso) per sesso e fascia d'età, con tabella riferimenti |
+| **LIVELLI** | Fasce scuola tennis (FITP) e categorie agonisti (Under) |
 
 ## Gruppi
 
@@ -35,7 +32,7 @@ Chi frequenta una volta sola trova un tema diverso ogni settimana e in cinque se
 La settimana (A–E) e' calcolata dalla data, partendo dal lunedi' di riferimento impostato in
 `DEFAULT_ANCHOR` dentro `index.html` (`2026-10-05` = settimana A).
 Se la rotazione si disallinea (pausa, festivita'), si corregge dall'app:
-**Programma → Correggi la settimana in corso**. La scelta resta salvata sul telefono.
+**Rotazione → Correggi la settimana in corso**. La scelta resta salvata sul telefono.
 
 ## Corsi Plus
 
@@ -76,7 +73,7 @@ Tutto e' in fondo a `index.html`, dentro il tag `<script>`:
 | Visual training | oggetto `VISUAL` |
 | Gruppi e fasce d'eta' | array `LEVELS` |
 | Rotazione dei temi | oggetto `GRID` |
-| Corsi Plus e orari | oggetti `PLUS_BASE` e `SLOTS` |
+| Corsi Plus e orari | oggetti `PLUS` e `SLOTS` |
 | Soglie dei test | oggetto `REF` (separato per `M` e `F`) |
 
 Sono normali liste di testo: si modificano senza toccare il resto del codice.
