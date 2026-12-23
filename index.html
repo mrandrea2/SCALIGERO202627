@@ -143,6 +143,14 @@
 button.prie{width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
 button.prie:first-child{border-top:0}
 .pdate{margin-top:6px;line-height:1.6}
+.c0{background:#1F6B35;color:#fff}.c1{background:#D9774F;color:#1B1008}
+.glg{display:flex;gap:18px;margin:12px 2px;font-weight:700;font-size:14px}.glg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px;margin-bottom:12px}
+.gm button{min-height:42px;border:2px solid var(--line);border-radius:10px;background:#fff;font:700 13px inherit;font-family:inherit;color:var(--ink);cursor:pointer;padding:0 4px}.gm button.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.gb{display:flex;align-items:center;gap:8px;margin:8px 0}.gn{flex:0 0 78px;font-size:14px;font-weight:700}.gt{flex:1;display:flex;gap:2px;height:32px}
+.gt i{font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}.gb b{flex:0 0 28px;text-align:right;font-size:18px}
+.gh{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px}.gh th{font-size:12px;padding:2px 0;text-align:center}.gh td{padding:0;text-align:center}
+.gh button{width:100%;min-height:36px;border:1px solid var(--line);border-radius:7px;font:700 14px inherit;font-family:inherit;padding:0;cursor:pointer}.gh button.on{outline:3px solid var(--terra)}.gh .ts{font-weight:800;font-size:14px}.gh .vu{color:#4A5A50}
 </style>
 </head>
 <body>
@@ -767,7 +775,7 @@ function renderAll(){
 /* ---------- PRESENZE ----------
    Elenchi e segni sono su Supabase (tabelle pres_iscritti e pres_segni) e si leggono solo con il codice staff. */
 const SB_URL="https://aohwnplncgdjwuezepkq.supabase.co/rest/v1/rpc/", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvaHducGxuY2dkand1ZXplcGtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3OTM5NjcsImV4cCI6MjEwNTM2OTk2N30.sQejsqSlwzKsJ9KSmq4IoWtTit3IHhTN8dMJDuS2Ihs";
-const P={cod:store.get("pres_cod",""),grp:store.get("pres_grp","scuola"),lista:null,q:"",apri:"",n:0};
+const P={cod:store.get("pres_cod",""),grp:store.get("pres_grp","scuola"),lista:null,q:"",apri:"",n:0,vista:"elenco",mese:"",sel:""};
 const escH=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const pbox=()=>document.getElementById("presBox");
 async function prpc(fn,b){
@@ -783,7 +791,7 @@ function presLogin(e){
   document.getElementById("pL").onsubmit=ev=>{ ev.preventDefault(); P.cod=document.getElementById("pC").value.trim(); if(P.cod) presCarica(); };
 }
 async function presCarica(){
-  const n=++P.n; P.lista=null; P.apri=""; presDis("");
+  const n=++P.n; P.lista=null; P.apri=""; if(P.vista==="graf"){ presGraf(n); return; } presDis("");
   try{ const l=await prpc("pres_riepilogo",{p_gruppo:P.grp}); if(n!==P.n) return;
     l.forEach(x=>{ x.totale=Number(x.totale); }); l.sort((x,y)=>y.totale-x.totale||x.nome.localeCompare(y.nome));
     P.lista=l; store.set("pres_cod",P.cod); presDis(""); }
@@ -791,13 +799,44 @@ async function presCarica(){
 }
 const presG=x=>x.giorni.map(i=>DAYS[i].charAt(0)+DAYS[i].slice(1).toLowerCase()).join(", ");
 const presD=k=>k.slice(8)+"/"+k.slice(5,7);
+const presVista=()=>`<div class="dsel" id="pV"><button data-v="elenco" class="${P.vista==="elenco"?"on":""}">ELENCO</button><button data-v="graf" class="${P.vista==="graf"?"on":""}">GRAFICI</button></div>`;
+function presVistaLega(){ pbox().querySelectorAll("#pV button").forEach(b=>b.onclick=()=>{ P.vista=b.dataset.v; presCarica(); }); }
+/* grafici: presenze per data, scuola tennis e agonisti insieme. I giorni con meno di 10 segni (fogli quasi vuoti) restano fuori dalle medie. */
+const PMIN=10;
+async function presGraf(n){
+  pbox().innerHTML=presVista()+`<div class="card">Carico i grafici…</div>`; presVistaLega();
+  try{ const [a,b]=await Promise.all(["scuola","agonisti"].map(g=>prpc("pres_riepilogo",{p_gruppo:g}))); if(n!==P.n) return;
+    const T={}; [a,b].forEach((l,i)=>l.forEach(x=>x.date_p.forEach(d=>{ (T[d]=T[d]||[0,0])[i]++; }))); P.giorni=T; store.set("pres_cod",P.cod); presGrafDis(); }
+  catch(e){ if(n!==P.n) return; if(e.message==="PIN"){ P.cod=""; store.set("pres_cod",""); presLogin("Codice non corretto."); return; }
+    pbox().innerHTML=presVista()+`<div class="perr">${escH(e.message)} <button class="setbtn" style="color:inherit" id="pR">Riprova</button></div>`; presVistaLega(); document.getElementById("pR").onclick=()=>presCarica(); }
+}
+function presGrafDis(){
+  const T=P.giorni, K=Object.keys(T).sort(), dt=k=>new Date(k+"T12:00:00"), gs=k=>dt(k).getDay()-1, tot=k=>T[k][0]+T[k][1];
+  const NG=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì"], mesi=[...new Set(K.map(k=>k.slice(0,7)))], nm=m=>{ const t=new Intl.DateTimeFormat("it-IT",{month:"long"}).format(dt(m+"-01")); return t[0].toUpperCase()+t.slice(1); };
+  const media=(f,g)=>{ const v=K.filter(k=>f(k)&&gs(k)===g&&tot(k)>=PMIN); return v.length?[0,1].map(i=>v.reduce((s,k)=>s+T[k][i],0)/v.length):[0,0]; };
+  const M=NG.map((_,g)=>media(k=>!P.mese||k.startsWith(P.mese),g)), somma=x=>x[0]+x[1], R=x=>Math.round(x), top=Math.max(1,...["",...mesi].flatMap(m=>NG.map((_,g)=>somma(media(k=>k.startsWith(m),g))))), best=M.map(somma).indexOf(Math.max(...M.map(somma)));
+  const barre=M.map((m,g)=>`<div class="gb"><span class="gn">${NG[g]}</span><span class="gt" role="img" aria-label="${NG[g]}: scuola tennis ${R(m[0])}, agonisti ${R(m[1])}"><i class="c0" style="width:${m[0]/top*100}%">${m[0]/top>.08?R(m[0]):""}</i><i class="c1" style="width:${m[1]/top*100}%">${m[1]/top>.08?R(m[1]):""}</i></span><b>${R(somma(m))}</b></div>`).join("");
+  const W={}; K.forEach(k=>{ const d=dt(k); d.setDate(d.getDate()-gs(k)); const w=isoLoc(d); (W[w]=W[w]||[])[gs(k)]=k; });
+  const mx=Math.max(1,...K.map(tot)), cella=k=>{ if(!k) return `<td class="vu">-</td>`; const t=tot(k), q=t/mx, bassa=t<PMIN; return `<td><button data-k="${k}" class="${P.sel===k?"on":""}" style="background:${bassa?"#fff":`color-mix(in srgb,#0E3A1C ${Math.round(8+q*92)}%,#fff)`};color:${!bassa&&q>.45?"#fff":"#1B2A20"}" aria-label="${presD(k)}: ${t} presenze">${t}${bassa?"*":""}</button></td>`; };
+  const sett=Object.keys(W).sort().map(w=>`<tr><th>${presD(w)}</th>${NG.map((_,g)=>cella(W[w][g])).join("")}<td class="ts">${W[w].reduce((s,k)=>s+(k?tot(k):0),0)}</td></tr>`).join("");
+  pbox().innerHTML=presVista()+`<div class="glg"><span><i class="c0"></i>Scuola tennis</span><span><i class="c1"></i>Agonisti</span></div>
+    <div class="card"><h3>Media presenze per giorno</h3><div class="gm" id="gM">${["",...mesi].map(m=>`<button data-m="${m}" class="${P.mese===m?"on":""}">${m?nm(m):"Tutto"}</button>`).join("")}</div>${barre}<p class="note">Giorno con più affluenza: <b>${NG[best]}</b>.</p></div>
+    <div class="card"><h3>Settimana per settimana</h3><table class="gh"><thead><tr><th>Dal</th>${NG.map(g=>`<th>${g.slice(0,3)}</th>`).join("")}<th>Tot</th></tr></thead><tbody>${sett}</tbody></table>
+      <p class="note" id="gS">${P.sel&&T[P.sel]?`<b>${NG[gs(P.sel)]} ${presD(P.sel)}</b>: scuola tennis ${T[P.sel][0]}, agonisti ${T[P.sel][1]}`:"Più scuro = più presenze. Tocca un numero per vedere scuola e agonisti."}</p>
+      <p class="note">* Meno di ${PMIN} segni: foglio quasi vuoto, fuori dalle medie.</p></div>
+    <p class="note">Contano solo i segni sui fogli: chi viene ma non segna non compare.</p>`;
+  presVistaLega();
+  pbox().querySelectorAll("#gM button").forEach(b=>b.onclick=()=>{ P.mese=b.dataset.m; presGrafDis(); });
+  pbox().querySelectorAll(".gh button").forEach(b=>b.onclick=()=>{ P.sel=b.dataset.k; presGrafDis(); });
+}
 function presDis(err){
   const L=P.lista;
-  pbox().innerHTML=`<div class="dsel" id="pG"><button data-g="scuola" class="${P.grp==="scuola"?"on":""}">SCUOLA TENNIS</button><button data-g="agonisti" class="${P.grp==="agonisti"?"on":""}">AGONISTI</button></div>
+  pbox().innerHTML=presVista()+`<div class="dsel" id="pG"><button data-g="scuola" class="${P.grp==="scuola"?"on":""}">SCUOLA TENNIS</button><button data-g="agonisti" class="${P.grp==="agonisti"?"on":""}">AGONISTI</button></div>
     ${err?`<div class="perr">${escH(err)} <button class="setbtn" style="color:inherit" id="pR">Riprova</button></div>`:""}
     ${L?`<div class="pcount"><span>Dal 5 ottobre, ${L.length} ragazzi</span><span><b>${L.reduce((s,x)=>s+x.totale,0)}</b> presenze</span></div>
       <input class="pin" id="pQ" type="search" placeholder="Cerca un nome" aria-label="Cerca un nome" value="${escH(P.q)}">
       <p class="note">Tocca un nome per vedere le date.</p><div class="card" id="pLst"></div><button class="big" id="rC">Copia per Excel</button>`:err?"":`<div class="card">Carico il riepilogo…</div>`}`;
+  presVistaLega();
   pbox().querySelectorAll("#pG button").forEach(b=>b.onclick=()=>{ P.grp=b.dataset.g; store.set("pres_grp",P.grp); P.q=""; presCarica(); });
   if(err) document.getElementById("pR").onclick=()=>presCarica();
   if(!L) return;
