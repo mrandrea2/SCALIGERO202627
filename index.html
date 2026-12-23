@@ -110,6 +110,34 @@
   @keyframes vtlook{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
   @keyframes vtnudge{50%{transform:translateX(4px)}}
   @media (prefers-reduced-motion:reduce){.vtbtn,.vtbtn:before,.vtbtn .pupil,.vtbtn .go{animation:none}}
+  /* PRESENZE */
+  nav button{letter-spacing:0;padding-left:0;padding-right:0;flex:1 1 auto;font-size:11px}
+  .pin{width:100%;min-height:52px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:18px;background:#fff;color:var(--ink);font-family:inherit}
+  .big{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--terra);color:#fff;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer;font-family:inherit}
+  .big.sec{background:#fff;color:var(--dark);border:2px solid var(--line)}
+  .pday{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+  .pday button{width:50px;height:50px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:24px;font-weight:800;color:var(--dark);cursor:pointer}
+  .pday label{flex:1;position:relative;text-align:center;font-weight:800;font-size:18px;color:var(--dark);line-height:1.15}
+  .pday label small{display:block;font-size:13px;font-weight:600;color:#4A5A50}
+  .pday input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .pcount{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;background:var(--dark);color:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:800}
+  .pcount b{font-size:26px;color:var(--lime)}
+  .prow{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
+  .prow .seg{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+  .prow .seg i{flex:0 0 34px;height:34px;border-radius:9px;border:2px solid #9DB3A4;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:19px;color:transparent}
+  .prow .seg span{min-width:0;font-size:16.5px;font-weight:700;line-height:1.2}
+  .prow .seg small{display:block;font-size:13px;font-weight:500;color:#4A5A50;margin-top:2px}
+  .prow.si{background:var(--pale);border-color:#2E7D32}
+  .prow.si .seg i{background:#2E7D32;border-color:#2E7D32;color:#fff}
+  .prow .alt{width:46px;border:0;border-left:1px solid var(--line);background:none;font-size:20px;color:#4A5A50;cursor:pointer}
+  .pform{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+  .pform label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}
+  .pform .due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .pform input{min-width:0;-webkit-appearance:none;appearance:none}
+  .pform .due input{font-size:15px;padding:8px}
+  .perr{background:#F9E1DA;color:#8C2A10;border-radius:10px;padding:10px 12px;font-weight:700;margin:8px 0}
+  .prie{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .prie:first-child{border-top:0}.prie small{display:block;color:#4A5A50;font-size:13px}.prie b{font-size:20px}
   .vtbtn ~ section .hero{margin-top:12px}
   .vtbtn ~ section > h2:first-child{margin-top:18px}
 </style>
@@ -159,6 +187,9 @@
     <p class="note" id="gridnote"></p>
     <button class="setbtn" id="fixweek" style="color:#2E7D32">Correggi la settimana in corso</button>
   </section>
+
+  <!-- PRESENZE (i nomi stanno nel database, protetti dal codice staff: non scriverli qui) -->
+  <section id="tab-pres" class="hidden"><h2>Presenze atletica</h2><div id="presBox"></div></section>
 
   <!-- PLUS -->
   <section id="tab-plus" class="hidden">
@@ -288,6 +319,7 @@
 
 <nav>
   <button data-tab="oggi" class="on">OGGI</button>
+  <button data-tab="pres">PRESENZE</button>
   <button data-tab="rot">ROTAZIONE</button>
   <button data-tab="plus">PLUS</button>
   <button data-tab="test">TEST</button>
@@ -475,6 +507,10 @@ function plusGiorno(di, monday){
   const b = PLUS_BASE[di];
   return [b[k%3], b[(k+1)%3], b[(k+2)%3]];
 }
+/* periodi senza Plus (primo e ultimo giorno compresi) */
+const PLUS_PAUSE = [["2026-12-24","2027-01-06"]];
+function isoLoc(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function plusFermo(monday,i){ const d=new Date(monday); d.setDate(d.getDate()+i); const k=isoLoc(d); return PLUS_PAUSE.some(p=>k>=p[0]&&k<=p[1]); }
 function plusSettimana(monday){ const o={}; for(let i=0;i<5;i++) o[i]=plusGiorno(i,monday); return o; }
 const PLUS = plusSettimana(mondayOf(new Date()));   // settimana in corso
 function currentWeekLetter(){
@@ -622,6 +658,7 @@ function renderPlusToday(){
   const isToday = (selDayIdx===null || selDayIdx===t);
   tit.style.display = "";
   tit.textContent = isToday ? "Corsi Plus di oggi" : "Corsi Plus di " + DAYS[idx].toLowerCase();
+  if(plusFermo(mondayOf(new Date()),idx)){ box.innerHTML = `<div class="step">Pausa di Natale: niente Plus.</div>`; return; }
   box.innerHTML = `<div class="steps">` + PLUS[idx].map((m,i)=>
     `<div class="step" style="display:flex;align-items:center;gap:10px">
        <span style="background:var(--dark);color:#fff;border-radius:8px;padding:6px 9px;font-weight:800;font-size:13px;white-space:nowrap">${SLOTS[i]}</span>
@@ -644,11 +681,12 @@ function renderPlusLink(){
     <p class="note" style="margin-top:-6px">È la stessa app che usano i ragazzi: iscritti, riserve e riepilogo.</p>`;
 }
 
-function plusTable(P, evidenziaOggi){
+function plusTable(P, evidenziaOggi, monday){
   let h = `<table><tr><th></th>${SLOTS.map(s=>`<th>${s.replace(" – ","<br>")}</th>`).join("")}</tr>`;
   const t = evidenziaOggi ? todayDayIdx() : null;
   DAYS.forEach((d,i)=>{
     h += `<tr class="${i===t?"now":""}"><td class="wk" style="font-size:13px">${d}</td>`;
+    if(plusFermo(monday,i)){ h += `<td colspan="3" style="color:#4A5A50">Pausa, niente Plus</td></tr>`; return; }
     P[i].forEach(m=>{
       const cal = m==="CALCETTONE";
       h += `<td style="${cal?"background:#C4553B;color:#fff;border-color:#C4553B":""}">${m}</td>`;
@@ -663,8 +701,8 @@ function renderPlusWeek(){
   const f = new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short"});
   document.getElementById("plusWeekTit").textContent = "Questa settimana · dal "+f.format(mon)+" · ciclo "+(plusCiclo(mon)+1)+"/3";
   document.getElementById("plusNextTit").textContent = "Prossima settimana · dal "+f.format(next)+" · ciclo "+(plusCiclo(next)+1)+"/3";
-  document.getElementById("plusWeek").innerHTML = plusTable(PLUS, true);
-  document.getElementById("plusNext").innerHTML = plusTable(plusSettimana(next), false);
+  document.getElementById("plusWeek").innerHTML = plusTable(PLUS, true, mon);
+  document.getElementById("plusNext").innerHTML = plusTable(plusSettimana(next), false, next);
 }
 
 /* ---- TEST ---- */
@@ -722,6 +760,109 @@ function renderAll(){
   renderPlusToday(); renderPlusWeek(); renderPlusLink(); renderLevels();
 }
 
+
+/* ---------- PRESENZE ----------
+   Elenchi e segni sono su Supabase (tabelle pres_iscritti e pres_segni) e si leggono solo con il codice staff. */
+const SB_URL="https://aohwnplncgdjwuezepkq.supabase.co/rest/v1/rpc/", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvaHducGxuY2dkand1ZXplcGtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3OTM5NjcsImV4cCI6MjEwNTM2OTk2N30.sQejsqSlwzKsJ9KSmq4IoWtTit3IHhTN8dMJDuS2Ihs";
+const P={cod:store.get("pres_cod",""),grp:store.get("pres_grp","scuola"),data:null,vista:"giorno",lista:null,q:"",edit:null,add:false,err:"",coda:{},n:0};
+const escH=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const dataP=k=>new Date(k+"T12:00:00");
+const pbox=()=>document.getElementById("presBox");
+async function prpc(fn,b){
+  let r; try{ r=await fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(Object.assign({p_code:P.cod},b))}); }
+  catch(e){ throw new Error("Nessuna connessione."); }
+  if(!r.ok){ const t=await r.text(); if(t.includes("PIN")) throw new Error("PIN"); throw new Error(t.includes("pres_iscritti_uq")?"C'è già un ragazzo con questo nome.":"Errore di collegamento ("+r.status+")."); }
+  return r.json();
+}
+function presSposta(k,passo){ const d=dataP(k); do{ d.setDate(d.getDate()+passo); }while(d.getDay()%6===0); return isoLoc(d); }
+function presApri(){
+  if(!P.data){ const o=isoLoc(new Date()); P.data=new Date().getDay()%6===0?presSposta(o,1):o; }
+  if(!P.cod){ presLogin(""); return; }
+  P.vista==="giorno"?presCarica():presRiep();
+}
+function presLogin(e){
+  pbox().innerHTML=`<div class="card"><h3>Codice staff</h3><p style="margin:0 0 10px">È lo stesso dell'app Corsi Plus. Lo chiede solo la prima volta su questo telefono.</p>
+    <form id="pL"><input class="pin" id="pC" inputmode="numeric" autocomplete="off" aria-label="Codice staff">${e?`<div class="perr">${e}</div>`:""}<button class="big">Entra</button></form></div>`;
+  document.getElementById("pL").onsubmit=ev=>{ ev.preventDefault(); P.cod=document.getElementById("pC").value.trim(); if(P.cod) presCarica(); };
+}
+function presErr(e){ if(e.message==="PIN"){ P.cod=""; store.set("pres_cod",""); presLogin("Codice non corretto."); return true; } P.err=e.message; return false; }
+async function presCarica(zitto){
+  const k=P.grp+P.data, n=++P.n;
+  if(!zitto){ P.lista=null; P.edit=null; P.add=false; presDis(); }
+  try{ const l=await prpc("pres_giorno",{p_gruppo:P.grp,p_data:P.data}); if(k!==P.grp+P.data||n!==P.n) return;
+    P.lista=l.map(x=>{ const c=P.coda[x.id+P.data]; if(c!==undefined&&c!==x.presente){ x.totale+=c?1:-1; x.presente=c; } return x; }); P.err=""; store.set("pres_cod",P.cod); }
+  catch(e){ if(presErr(e)) return; }
+  presDis();
+}
+const presTesta=()=>`<div class="dsel" id="pV"><button data-v="giorno" class="${P.vista==="giorno"?"on":""}">SEGNA</button><button data-v="riep" class="${P.vista==="riep"?"on":""}">RIEPILOGO</button></div>
+  <div class="dsel" id="pG"><button data-g="scuola" class="${P.grp==="scuola"?"on":""}">SCUOLA TENNIS</button><button data-g="agonisti" class="${P.grp==="agonisti"?"on":""}">AGONISTI</button></div>`;
+function presLega(){
+  pbox().querySelectorAll("#pV button").forEach(b=>b.onclick=()=>{ P.vista=b.dataset.v; presApri(); });
+  pbox().querySelectorAll("#pG button").forEach(b=>b.onclick=()=>{ P.grp=b.dataset.g; store.set("pres_grp",P.grp); P.q=""; presApri(); });
+}
+function presDis(){
+  const d=dataP(P.data), oggi=isoLoc(new Date())===P.data, L=P.lista;
+  pbox().innerHTML=presTesta()+`<div class="pday"><button id="pP" aria-label="Giorno precedente">‹</button><label>${new Intl.DateTimeFormat("it-IT",{weekday:"long"}).format(d).replace(/^./,c=>c.toUpperCase())} ${new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"long"}).format(d)}<small>${oggi?"oggi":"tocca per cambiare data"}</small><input type="date" id="pD" value="${P.data}" aria-label="Data"></label><button id="pN" aria-label="Giorno successivo">›</button></div>
+    ${P.err?`<div class="perr">${escH(P.err)} <button class="setbtn" style="color:inherit" id="pR">Riprova</button></div>`:""}
+    ${L?`<div class="pcount"><span>Presenti</span><span><b id="pT"></b> su ${L.length}</span></div>
+      <input class="pin" id="pQ" type="search" placeholder="Cerca un nome" aria-label="Cerca un nome" value="${escH(P.q)}"><div id="pLst" style="margin-top:8px"></div>
+      <div id="pA"></div>`:P.err?"":`<div class="card">Carico l'elenco…</div>`}`;
+  presLega();
+  document.getElementById("pP").onclick=()=>{ P.data=presSposta(P.data,-1); P.q=""; presCarica(); };
+  document.getElementById("pN").onclick=()=>{ P.data=presSposta(P.data,1); P.q=""; presCarica(); };
+  document.getElementById("pD").onchange=e=>{ if(!e.target.value) return; P.data=dataP(e.target.value).getDay()%6===0?presSposta(e.target.value,1):e.target.value; P.q=""; presCarica(); };
+  if(document.getElementById("pR")) document.getElementById("pR").onclick=()=>presCarica();
+  if(!L) return;
+  document.getElementById("pQ").oninput=e=>{ P.q=e.target.value; presLst(); };
+  presLst(); presAdd();
+}
+function presLst(){
+  const q=P.q.trim().toLowerCase(), V=P.lista.filter(x=>x.nome.toLowerCase().includes(q)), box=document.getElementById("pLst");
+  document.getElementById("pT").textContent=P.lista.filter(x=>x.presente).length;
+  box.innerHTML=V.map(x=>`<div class="prow ${x.presente?"si":""}"><button class="seg" data-s="${x.id}" aria-pressed="${x.presente}"><i>✓</i><span>${escH(x.nome)}<small>${x.tennis?"Tennis "+escH(x.tennis):"Orario tennis da inserire"}${x.solo?", solo oggi":""}, ${x.totale} ${Number(x.totale)===1?"presenza":"presenze"}</small></span></button><button class="alt" data-e="${x.id}" aria-label="Modifica ${escH(x.nome)}">⋯</button></div>${P.edit===x.id?presMod(x):""}`).join("")||`<div class="card">Nessun nome trovato. Puoi aggiungerlo qui sotto.</div>`;
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>presSegna(P.lista.find(x=>x.id==b.dataset.s)));
+  box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{ P.edit=P.edit==b.dataset.e?null:+b.dataset.e; presLst(); });
+  const f=document.getElementById("pE");
+  if(f){ const x=P.lista.find(y=>y.id===P.edit), salva=async att=>{ try{ await prpc("pres_modifica",{p_id:x.id,p_nome:f.nome.value,p_tennis:f.tennis.value,p_attivo:att}); P.edit=null; presCarica(true); }catch(e){ if(!presErr(e)) presDis(); } };
+    f.onsubmit=e=>{ e.preventDefault(); if(f.nome.value.trim().length>1) salva(true); };
+    document.getElementById("pX").onclick=()=>{ if(confirm("Togli "+x.nome+" dall'elenco del "+new Intl.DateTimeFormat("it-IT",{weekday:"long"}).format(dataP(P.data))+"? Le presenze già segnate restano nel riepilogo.")) salva(false); }; }
+}
+const presMod=x=>`<form class="pform" id="pE"><label>Cognome e nome<input class="pin" name="nome" value="${escH(x.nome)}" maxlength="60"></label><label>Orario tennis<input class="pin" name="tennis" type="time" value="${escH(x.tennis)}"></label><button class="big">Salva</button><button type="button" class="big sec" id="pX">Togli dall'elenco</button></form>`;
+function presAdd(){
+  const a=document.getElementById("pA");
+  if(!P.add){ a.innerHTML=`<button class="big sec" id="pB">Aggiungi un nome</button>`; document.getElementById("pB").onclick=()=>{ P.add=true; presAdd(); document.querySelector("#pF input").focus(); }; return; }
+  const g=new Intl.DateTimeFormat("it-IT",{weekday:"long"}).format(dataP(P.data));
+  a.innerHTML=`<form class="pform" id="pF"><label>Cognome e nome<input class="pin" name="nome" maxlength="60" value="${P.lista.some(x=>x.nome.toLowerCase().includes(P.q.toLowerCase()))?"":escH(P.q)}"></label><label>Orario tennis<input class="pin" name="tennis" type="time"></label>
+    <div class="due"><button class="big" data-solo="1">Solo oggi</button><button class="big" style="background:var(--dark)" data-solo="0">Ogni ${g}</button></div><p class="note">Viene aggiunto e segnato presente.</p></form>`;
+  const f=document.getElementById("pF"); let occ=false;
+  f.onsubmit=async e=>{ e.preventDefault(); if(occ) return; const n=f.nome.value.trim(); if(n.length<2){ f.nome.focus(); return; }
+    const solo=!!e.submitter&&e.submitter.dataset.solo==="1"; occ=true;
+    try{ const id=await prpc("pres_aggiungi",{p_gruppo:P.grp,p_data:P.data,p_nome:n,p_tennis:f.tennis.value,p_solo:solo}); await prpc("pres_segna",{p_id:id,p_data:P.data,p_presente:true}); P.add=false; P.q=""; presCarica(true); }
+    catch(er){ if(!presErr(er)) presDis(); } };
+}
+async function presSegna(x){
+  const d=P.data, k=x.id+d, v=!x.presente;
+  x.presente=v; x.totale=Number(x.totale)+(v?1:-1); presLst(); if(navigator.vibrate) navigator.vibrate(15);
+  if(P.coda[k]!==undefined){ P.coda[k]=v; return; }                 // salvataggio già in corso: vince l'ultimo tocco
+  P.coda[k]=v;
+  try{ let s; do{ s=P.coda[k]; await prpc("pres_segna",{p_id:x.id,p_data:d,p_presente:s}); }while(P.coda[k]!==s); delete P.coda[k]; P.n++; if(P.err){ P.err=""; presDis(); } }
+  catch(e){ delete P.coda[k]; if(presErr(e)) return; P.err=x.nome+": segno non salvato. "+P.err; if(P.data===d){ const y=P.lista&&P.lista.find(z=>z.id===x.id); if(y&&y.presente===v){ y.presente=!v; y.totale=Number(y.totale)+(v?-1:1); } presDis(); window.scrollTo(0,0); } }
+}
+async function presRiep(){
+  const da=store.get("pres_da","2027-01-07"), a=store.get("pres_a","2027-05-31"), n=++P.n;
+  const testa=presTesta()+`<div class="pform"><div class="due"><label>Dal<input class="pin" type="date" id="rD" value="${da}"></label><label>Al<input class="pin" type="date" id="rA" value="${a}"></label></div></div>`;
+  const lega=()=>{ presLega(); [["rD","pres_da"],["rA","pres_a"]].forEach(([i,k])=>document.getElementById(i).onchange=e=>{ if(e.target.value){ store.set(k,e.target.value); presRiep(); } }); };
+  pbox().innerHTML=testa+`<div class="card">Carico il riepilogo…</div>`; lega();
+  let L; try{ L=await prpc("pres_riepilogo",{p_gruppo:P.grp,p_da:da,p_a:a}); }catch(e){ if(n!==P.n||presErr(e)) return; pbox().innerHTML=testa+`<div class="perr">${escH(P.err)}</div>`; P.err=""; lega(); return; }
+  if(n!==P.n||P.vista!=="riep") return;
+  L.forEach(x=>x.totale=Number(x.totale)); L.sort((x,y)=>y.totale-x.totale||x.nome.localeCompare(y.nome));
+  const D=k=>k?new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short"}).format(dataP(k)):"", gg=x=>x.giorni.map(i=>DAYS[i].charAt(0)+DAYS[i].slice(1).toLowerCase()).join(", ");
+  pbox().innerHTML=testa+`<div class="pcount"><span>${L.length} ragazzi</span><span><b>${L.reduce((s,x)=>s+x.totale,0)}</b> presenze</span></div><div class="card">${L.map(x=>`<div class="prie"><span>${escH(x.nome)}<small>${gg(x)}${x.ultima?", ultima "+D(x.ultima):""}</small></span><b>${x.totale}</b></div>`).join("")}</div><button class="big" id="rC">Copia per Excel</button>`;
+  lega();
+  document.getElementById("rC").onclick=async e=>{ try{ await navigator.clipboard.writeText("Nome\tGiorni\tPresenze\tUltima\n"+L.map(x=>[x.nome,gg(x),x.totale,x.ultima||""].join("\t")).join("\n")); e.target.textContent="Copiato: incollalo in Excel"; }catch(_){ e.target.textContent="Copia non riuscita"; } };
+}
+setInterval(()=>{ const a=document.activeElement; if(document.visibilityState==="visible"&&!document.getElementById("tab-pres").classList.contains("hidden")&&P.vista==="giorno"&&P.lista&&!P.edit&&!P.add&&!Object.keys(P.coda).length&&!(a&&a.tagName==="INPUT")) presCarica(true); },20000);
+
 /* correzione settimana */
 document.getElementById("fixweek").onclick = ()=>{
   const cur = currentWeekLetter();
@@ -743,9 +884,10 @@ document.querySelectorAll("nav button").forEach(b=>{
   b.onclick = ()=>{
     document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
     b.classList.add("on");
-    ["oggi","rot","plus","test","liv"].forEach(t=>{
+    ["oggi","pres","rot","plus","test","liv"].forEach(t=>{
       document.getElementById("tab-"+t).classList.toggle("hidden", t!==b.dataset.tab);
     });
+    if(b.dataset.tab==="pres") presApri();
     window.scrollTo(0,0);
   };
 });
