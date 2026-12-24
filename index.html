@@ -150,7 +150,16 @@ button.prie:first-child{border-top:0}
 .gb{display:flex;align-items:center;gap:8px;margin:8px 0}.gn{flex:0 0 78px;font-size:14px;font-weight:700}.gt{flex:1;display:flex;gap:2px;height:32px}
 .gt i{font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}.gb b{flex:0 0 28px;text-align:right;font-size:18px}
 .gh{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px}.gh th{font-size:12px;padding:2px 0;text-align:center}.gh td{padding:0;text-align:center}
-.gh button{width:100%;min-height:36px;border:1px solid var(--line);border-radius:7px;font:700 14px inherit;font-family:inherit;padding:0;cursor:pointer}.gh button.on{outline:3px solid var(--terra)}.gh .ts{font-weight:800;font-size:14px}.gh .vu{color:#4A5A50}
+.gh button{width:100%;min-height:36px;border:1px solid var(--line);border-radius:7px;font:700 14px inherit;font-family:inherit;padding:0;cursor:pointer}.gh button.on{outline:3px solid var(--terra)}.gh .pgg{display:block;width:17px;height:17px;margin:-1px auto 0;color:#2F6C93;fill:currentColor}.gh .ts{font-weight:800;font-size:14px}.gh .vu{color:#4A5A50}
+.natale{display:block;width:100%;height:auto;border-radius:12px}
+.natale .fk{animation:nfk 7s linear infinite}@keyframes nfk{50%{transform:translate(9px,106px)}to{transform:translate(-4px,214px)}}
+.natale .lu{animation:nlu 1.6s ease-in-out infinite}@keyframes nlu{50%{opacity:.25}}
+.natale .st{transform-box:fill-box;transform-origin:center;animation:nst 2.4s ease-in-out infinite}@keyframes nst{50%{transform:scale(1.18) rotate(8deg)}}
+.natale .pu{transform-origin:224px 176px;animation:npu 1.4s ease-in-out infinite}@keyframes npu{50%{transform:rotate(-1.5deg)}}
+.natale .ra{transform-origin:243px 112px;animation:nra 1.4s ease-in-out infinite}@keyframes nra{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(13deg)}}
+.natale .bx{transform:translate(299px,74px)}.natale .by{animation:nby 1.4s cubic-bezier(.2,.6,.4,1) infinite}@keyframes nby{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.5,1)}50%{transform:translateY(-54px) rotate(180deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}}
+@media (prefers-reduced-motion:reduce){.natale *{animation:none!important}.natale .fk{transform:translateY(90px)}}
+.hero .natale{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -173,6 +182,7 @@ button.prie:first-child{border-top:0}
   <!-- OGGI -->
   <section id="tab-oggi">
     <div class="hero">
+      <div id="heroimg"></div>
       <div class="lab" id="herolab">OGGI SI LAVORA SU</div>
       <div class="theme" id="herotheme">—</div>
       <div class="meta" id="herometa"></div>
@@ -522,11 +532,18 @@ function plusGiorno(di, monday){
 const PLUS_PAUSE = [["2026-12-24","2027-01-06"]];
 function isoLoc(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function plusFermo(monday,i){ const d=new Date(monday); d.setDate(d.getDate()+i); const k=isoLoc(d); return PLUS_PAUSE.some(p=>k>=p[0]&&k<=p[1]); }
+/* vacanze: nei giorni di pausa al posto del tema compare la scena di Natale */
+const NATALE=`<svg class="natale" viewBox="0 0 360 200" role="img" aria-label="Un pupazzo di neve gioca a tennis accanto a un albero di Natale, sotto la neve"><rect width="360" height="200" fill="#123A4A"/><circle cx="312" cy="38" r="17" fill="#FFF3C4"/><path d="M0 152q90-30 180-8t180-10v66H0z" fill="#BFDDE6"/><path d="M0 170q110-24 210-6t150-6v42H0z" fill="#fff"/><rect x="77" y="150" width="15" height="24" fill="#7A4A2B"/><path d="M84 30 112 78H97l25 36h-17l29 40H34l29-40H46l25-36H56z" fill="#1F7A3D"/><path d="M84 30 97 52q-7 6-13 0-6 6-13 0zM56 78h56l-5-9q-10 8-22 1-12 7-23-1zM46 114h76l-6-9q-14 9-31 1-18 8-33-1z" fill="#fff" opacity=".9"/><path class="st" d="m84 14 4.600 9.500 10.400 1.500-7.500 7.300 1.800 10.300L84 37.800l-9.300 4.800 1.800-10.300L69 25l10.400-1.500z" fill="#FFD23F"/><circle class="lu" cx="70" cy="64" r="3" fill="#FF6B57" style="animation-delay:-0.00s"/><circle class="lu" cx="92" cy="72" r="3" fill="#FFD23F" style="animation-delay:-0.35s"/><circle class="lu" cx="62" cy="94" r="3" fill="#7FD8FF" style="animation-delay:-0.70s"/><circle class="lu" cx="83" cy="103" r="3" fill="#FF6B57" style="animation-delay:-1.05s"/><circle class="lu" cx="107" cy="96" r="3" fill="#FFD23F" style="animation-delay:-1.40s"/><circle class="lu" cx="47" cy="132" r="3" fill="#FFD23F" style="animation-delay:-1.75s"/><circle class="lu" cx="74" cy="140" r="3" fill="#7FD8FF" style="animation-delay:-2.10s"/><circle class="lu" cx="100" cy="137" r="3" fill="#FF6B57" style="animation-delay:-2.45s"/><circle class="lu" cx="121" cy="130" r="3" fill="#FFD23F" style="animation-delay:-2.80s"/><g transform="translate(80 86)"><circle r="6.5" fill="#E6F03A"/><path d="M-4.7 -4.5q4.9 4.5 0 9.1M4.7 -4.5q-4.9 4.5 0 9.1" fill="none" stroke="#fff" stroke-width="1.3"/></g><g transform="translate(58 118)"><circle r="6.5" fill="#E6F03A"/><path d="M-4.7 -4.5q4.9 4.5 0 9.1M4.7 -4.5q-4.9 4.5 0 9.1" fill="none" stroke="#fff" stroke-width="1.3"/></g><g transform="translate(96 121)"><circle r="6.5" fill="#E6F03A"/><path d="M-4.7 -4.5q4.9 4.5 0 9.1M4.7 -4.5q-4.9 4.5 0 9.1" fill="none" stroke="#fff" stroke-width="1.3"/></g><g transform="translate(66 147)"><circle r="6.5" fill="#E6F03A"/><path d="M-4.7 -4.5q4.9 4.5 0 9.1M4.7 -4.5q-4.9 4.5 0 9.1" fill="none" stroke="#fff" stroke-width="1.3"/></g><g transform="translate(112 146)"><circle r="6.5" fill="#E6F03A"/><path d="M-4.7 -4.5q4.9 4.5 0 9.1M4.7 -4.5q-4.9 4.5 0 9.1" fill="none" stroke="#fff" stroke-width="1.3"/></g><g class="pu"><path d="M204 118 184 104M190 108l-3-9" stroke="#7A4A2B" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="224" cy="148" r="29" fill="#fff" stroke="#D3E6EC" stroke-width="2"/><circle cx="224" cy="110" r="21" fill="#fff" stroke="#D3E6EC" stroke-width="2"/><circle cx="224" cy="80" r="16" fill="#fff" stroke="#D3E6EC" stroke-width="2"/><path d="M210 94q14 8 28 0l1 7q-15 8-30 0z" fill="#C4553B"/><path d="M212 98l-5 20 9 1 3-19z" fill="#C4553B"/><circle cx="224" cy="112" r="2.300"/><circle cx="224" cy="122" r="2.300"/><circle cx="224" cy="143" r="2.300"/><circle cx="219" cy="77" r="2.300"/><circle cx="231" cy="77" r="2.300"/><path d="m226 81 17 4-17 3z" fill="#F08A24"/><path d="M218 88q6 5 11 2" fill="none" stroke="#123" stroke-width="1.700" stroke-linecap="round"/><path d="M207 69q3-26 27-27 14 1 17 16-8-6-13-3l3 14z" fill="#D7263D"/><rect x="205" y="64" width="38" height="9" rx="4.500" fill="#fff"/><circle cx="252" cy="60" r="5.500" fill="#fff"/><g class="ra"><path d="M243 112 270 104" stroke="#7A4A2B" stroke-width="4" stroke-linecap="round"/><path d="M268 105l12-7" stroke="#222" stroke-width="5" stroke-linecap="round"/><ellipse cx="294" cy="89" rx="17" ry="12.500" transform="rotate(-32 294 89)" fill="rgba(255,255,255,.25)" stroke="#D7263D" stroke-width="3.500"/><path d="m283 92 18-12M287 98l18-12M287 82l9 15M294 78l9 15" stroke="#fff" stroke-width="1"/></g></g><g class="bx"><g class="by"><g transform="translate(0 0)"><circle r="7" fill="#E6F03A"/><path d="M-5.0 -4.9q5.2 4.9 0 9.8M5.0 -4.9q-5.2 4.9 0 9.8" fill="none" stroke="#fff" stroke-width="1.3"/></g></g></g><g fill="#fff"><circle class="fk" cx="169" cy="-6" r="2" style="animation-duration:7.0s;animation-delay:-0.5s"/><circle class="fk" cx="278" cy="-6" r="1.5" style="animation-duration:6.8s;animation-delay:-0.6s"/><circle class="fk" cx="263" cy="-6" r="2" style="animation-duration:5.2s;animation-delay:-4.3s"/><circle class="fk" cx="39" cy="-6" r="2" style="animation-duration:5.5s;animation-delay:-4.2s"/><circle class="fk" cx="293" cy="-6" r="1.5" style="animation-duration:9.7s;animation-delay:-6.3s"/><circle class="fk" cx="302" cy="-6" r="1.5" style="animation-duration:7.9s;animation-delay:-4.0s"/><circle class="fk" cx="117" cy="-6" r="1.5" style="animation-duration:7.8s;animation-delay:-1.3s"/><circle class="fk" cx="218" cy="-6" r="2" style="animation-duration:7.7s;animation-delay:-5.7s"/><circle class="fk" cx="290" cy="-6" r="2" style="animation-duration:5.5s;animation-delay:-5.7s"/><circle class="fk" cx="100" cy="-6" r="2.6" style="animation-duration:5.5s;animation-delay:-7.1s"/><circle class="fk" cx="292" cy="-6" r="1.5" style="animation-duration:8.1s;animation-delay:-5.0s"/><circle class="fk" cx="276" cy="-6" r="3.2" style="animation-duration:8.9s;animation-delay:-4.7s"/><circle class="fk" cx="236" cy="-6" r="2.6" style="animation-duration:6.5s;animation-delay:-7.9s"/><circle class="fk" cx="128" cy="-6" r="1.5" style="animation-duration:7.9s;animation-delay:-5.3s"/><circle class="fk" cx="179" cy="-6" r="3.2" style="animation-duration:6.4s;animation-delay:-9.8s"/><circle class="fk" cx="64" cy="-6" r="3.2" style="animation-duration:5.8s;animation-delay:-3.4s"/><circle class="fk" cx="254" cy="-6" r="3.2" style="animation-duration:5.2s;animation-delay:-6.7s"/><circle class="fk" cx="289" cy="-6" r="2.6" style="animation-duration:6.7s;animation-delay:-3.5s"/><circle class="fk" cx="258" cy="-6" r="3.2" style="animation-duration:5.3s;animation-delay:-0.9s"/><circle class="fk" cx="142" cy="-6" r="3.2" style="animation-duration:8.5s;animation-delay:-0.6s"/><circle class="fk" cx="162" cy="-6" r="3.2" style="animation-duration:6.4s;animation-delay:-3.9s"/><circle class="fk" cx="346" cy="-6" r="2.6" style="animation-duration:5.1s;animation-delay:-4.6s"/><circle class="fk" cx="90" cy="-6" r="1.5" style="animation-duration:7.5s;animation-delay:-2.2s"/><circle class="fk" cx="151" cy="-6" r="2" style="animation-duration:8.7s;animation-delay:-4.0s"/><circle class="fk" cx="258" cy="-6" r="1.5" style="animation-duration:5.8s;animation-delay:-4.0s"/><circle class="fk" cx="146" cy="-6" r="2" style="animation-duration:9.1s;animation-delay:-8.6s"/></g></svg>`;
+function pausaDi(d){ const k=isoLoc(d); return PLUS_PAUSE.find(p=>k>=p[0]&&k<=p[1]); }
+function vacanza(){ const d=selDayIdx===null?new Date():mondayOf(new Date()); if(selDayIdx!==null) d.setDate(d.getDate()+selDayIdx);
+  const p=pausaDi(d); if(!p) return null;
+  const r=new Date(p[1]+"T12:00:00"); do r.setDate(r.getDate()+1); while(r.getDay()%6===0);
+  return {tema:THEMES[GRID[currentWeekLetter(r)][r.getDay()-1]], quando:fmt.format(r)}; }
 function plusSettimana(monday){ const o={}; for(let i=0;i<5;i++) o[i]=plusGiorno(i,monday); return o; }
 const PLUS = plusSettimana(mondayOf(new Date()));   // settimana in corso
-function currentWeekLetter(){
+function currentWeekLetter(g){
   const anchor = mondayOf(new Date(store.get("anchor",DEFAULT_ANCHOR)+"T12:00:00"));
-  const thisMon = mondayOf(new Date());
+  const thisMon = mondayOf(g||new Date());
   const diff = Math.round((thisMon - anchor)/(7*24*3600*1000));
   return WEEKS[((diff % 5)+5)%5];
 }
@@ -566,6 +583,15 @@ function renderHero(){
   const wk = currentWeekLetter();
   const lab = document.getElementById("herolab");
   const meta = document.getElementById("herometa");
+  const vac = vacanza();
+  document.getElementById("heroimg").innerHTML = vac ? NATALE : "";
+  if(vac){
+    lab.textContent = "VACANZE DI NATALE";
+    document.getElementById("herotheme").textContent = "Buone feste!";
+    meta.textContent = "Si riparte "+vac.quando+" con "+vac.tema;
+    document.getElementById("heroweek").textContent = "Pausa";
+    return;
+  }
   if(idx===null){
     lab.textContent = "OGGI NON SI LAVORA";
     document.getElementById("herotheme").textContent = "Weekend";
@@ -594,7 +620,8 @@ function renderExercises(){
   const idx = selDayIdx===null ? t : selDayIdx;
   const wk = currentWeekLetter();
 
-  if(idx===null){
+  const vac = vacanza();
+  if(idx===null&&!vac){
     document.getElementById("titGruppo").textContent = "Cosa si fa lunedì";
     box.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px">
       <b style="color:var(--terra)">Oggi non c'è allenamento.</b>
@@ -604,10 +631,10 @@ function renderExercises(){
     return;
   }
 
-  const theme = THEMES[GRID[wk][idx]];
+  const theme = vac ? vac.tema : THEMES[GRID[wk][idx]];
   const isToday = (selDayIdx===null || selDayIdx===t);
   document.getElementById("titGruppo").textContent =
-    (isToday ? "Cosa si fa oggi" : "Cosa si fa " + DAYS[idx].toLowerCase()) + " · " + theme;
+    (vac ? "Al rientro, "+vac.quando : isToday ? "Cosa si fa oggi" : "Cosa si fa " + DAYS[idx].toLowerCase()) + " · " + theme;
 
   const gruppi = LEVELS.filter(l=>l.tipo===selTipo);
   let html = gruppi.map(l=>{
@@ -801,8 +828,9 @@ const presG=x=>x.giorni.map(i=>DAYS[i].charAt(0)+DAYS[i].slice(1).toLowerCase())
 const presD=k=>k.slice(8)+"/"+k.slice(5,7);
 const presVista=()=>`<div class="dsel" id="pV"><button data-v="elenco" class="${P.vista==="elenco"?"on":""}">ELENCO</button><button data-v="graf" class="${P.vista==="graf"?"on":""}">GRAFICI</button></div>`;
 function presVistaLega(){ pbox().querySelectorAll("#pV button").forEach(b=>b.onclick=()=>{ P.vista=b.dataset.v; presCarica(); }); }
-/* grafici: presenze per data, scuola tennis e agonisti insieme. I giorni con meno di 10 segni (fogli quasi vuoti) restano fuori dalle medie. */
-const PMIN=10;
+/* grafici: presenze per data, scuola tennis e agonisti insieme */
+/* giorni di pioggia: niente atletica per la scuola tennis e pochi agonisti, quindi fuori dalle medie */
+const PIOGGIA=["2026-12-18","2026-12-21","2026-12-23"];
 async function presGraf(n){
   pbox().innerHTML=presVista()+`<div class="card">Carico i grafici…</div>`; presVistaLega();
   try{ const [a,b]=await Promise.all(["scuola","agonisti"].map(g=>prpc("pres_riepilogo",{p_gruppo:g}))); if(n!==P.n) return;
@@ -813,17 +841,17 @@ async function presGraf(n){
 function presGrafDis(){
   const T=P.giorni, K=Object.keys(T).sort(), dt=k=>new Date(k+"T12:00:00"), gs=k=>dt(k).getDay()-1, tot=k=>T[k][0]+T[k][1];
   const NG=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì"], mesi=[...new Set(K.map(k=>k.slice(0,7)))], nm=m=>{ const t=new Intl.DateTimeFormat("it-IT",{month:"long"}).format(dt(m+"-01")); return t[0].toUpperCase()+t.slice(1); };
-  const media=(f,g)=>{ const v=K.filter(k=>f(k)&&gs(k)===g&&tot(k)>=PMIN); return v.length?[0,1].map(i=>v.reduce((s,k)=>s+T[k][i],0)/v.length):[0,0]; };
+  const media=(f,g)=>{ const v=K.filter(k=>f(k)&&gs(k)===g&&!PIOGGIA.includes(k)); return v.length?[0,1].map(i=>v.reduce((s,k)=>s+T[k][i],0)/v.length):[0,0]; };
   const M=NG.map((_,g)=>media(k=>!P.mese||k.startsWith(P.mese),g)), somma=x=>x[0]+x[1], R=x=>Math.round(x), top=Math.max(1,...["",...mesi].flatMap(m=>NG.map((_,g)=>somma(media(k=>k.startsWith(m),g))))), best=M.map(somma).indexOf(Math.max(...M.map(somma)));
   const barre=M.map((m,g)=>`<div class="gb"><span class="gn">${NG[g]}</span><span class="gt" role="img" aria-label="${NG[g]}: scuola tennis ${R(m[0])}, agonisti ${R(m[1])}"><i class="c0" style="width:${m[0]/top*100}%">${m[0]/top>.08?R(m[0]):""}</i><i class="c1" style="width:${m[1]/top*100}%">${m[1]/top>.08?R(m[1]):""}</i></span><b>${R(somma(m))}</b></div>`).join("");
   const W={}; K.forEach(k=>{ const d=dt(k); d.setDate(d.getDate()-gs(k)); const w=isoLoc(d); (W[w]=W[w]||[])[gs(k)]=k; });
-  const mx=Math.max(1,...K.map(tot)), cella=k=>{ if(!k) return `<td class="vu">-</td>`; const t=tot(k), q=t/mx, bassa=t<PMIN; return `<td><button data-k="${k}" class="${P.sel===k?"on":""}" style="background:${bassa?"#fff":`color-mix(in srgb,#0E3A1C ${Math.round(8+q*92)}%,#fff)`};color:${!bassa&&q>.45?"#fff":"#1B2A20"}" aria-label="${presD(k)}: ${t} presenze">${t}${bassa?"*":""}</button></td>`; };
+  const mx=Math.max(1,...K.map(tot)), cella=k=>{ if(!k) return `<td class="vu">-</td>`; const t=tot(k), q=t/mx, bassa=PIOGGIA.includes(k); return `<td><button data-k="${k}" class="${P.sel===k?"on":""}" style="background:${bassa?"#fff":`color-mix(in srgb,#0E3A1C ${Math.round(8+q*92)}%,#fff)`};color:${!bassa&&q>.45?"#fff":"#1B2A20"}" aria-label="${presD(k)}: ${t} presenze${bassa?", pioggia":""}">${t}${bassa?`<svg class="pgg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1A3.500 3.500 0 0 1 17.500 14z"/><path d="m8 17-1.500 4M13 17l-1.500 4M18 17l-1.500 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`:""}</button></td>`; };
   const sett=Object.keys(W).sort().map(w=>`<tr><th>${presD(w)}</th>${NG.map((_,g)=>cella(W[w][g])).join("")}<td class="ts">${W[w].reduce((s,k)=>s+(k?tot(k):0),0)}</td></tr>`).join("");
   pbox().innerHTML=presVista()+`<div class="glg"><span><i class="c0"></i>Scuola tennis</span><span><i class="c1"></i>Agonisti</span></div>
     <div class="card"><h3>Media presenze per giorno</h3><div class="gm" id="gM">${["",...mesi].map(m=>`<button data-m="${m}" class="${P.mese===m?"on":""}">${m?nm(m):"Tutto"}</button>`).join("")}</div>${barre}<p class="note">Giorno con più affluenza: <b>${NG[best]}</b>.</p></div>
     <div class="card"><h3>Settimana per settimana</h3><table class="gh"><thead><tr><th>Dal</th>${NG.map(g=>`<th>${g.slice(0,3)}</th>`).join("")}<th>Tot</th></tr></thead><tbody>${sett}</tbody></table>
       <p class="note" id="gS">${P.sel&&T[P.sel]?`<b>${NG[gs(P.sel)]} ${presD(P.sel)}</b>: scuola tennis ${T[P.sel][0]}, agonisti ${T[P.sel][1]}`:"Più scuro = più presenze. Tocca un numero per vedere scuola e agonisti."}</p>
-      <p class="note">* Meno di ${PMIN} segni: foglio quasi vuoto, fuori dalle medie.</p></div>
+      <p class="note">Con la nuvola: giorno di pioggia. La scuola tennis non fa atletica e vengono meno agonisti, quindi non conta nelle medie.</p></div>
     <p class="note">Contano solo i segni sui fogli: chi viene ma non segna non compare.</p>`;
   presVistaLega();
   pbox().querySelectorAll("#gM button").forEach(b=>b.onclick=()=>{ P.mese=b.dataset.m; presGrafDis(); });
