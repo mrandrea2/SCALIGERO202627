@@ -811,6 +811,35 @@ async function prpc(fn,b){
   if(!r.ok){ const t=await r.text(); throw new Error(t.includes("PIN")?"PIN":"Errore di collegamento ("+r.status+")."); }
   return r.json();
 }
+/* ---- presenze = crocette sui fogli + Plus svolti ----
+   Un ragazzo conta una volta sola al giorno, anche con crocetta e uno o due Plus.
+   Dei Plus valgono i titolari (non le riserve), a corso finito e non annullato: stessa regola dell'app Corsi Plus. */
+const PRES_DAL="2026-10-05", POSTI={"FORZA":5,"VELOCITÀ":8,"RESISTENZA":8,"CALCETTONE":10};
+const presK=t=>String(t).trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ");
+async function presLeggi(q){
+  let r; try{ r=await fetch(SB_URL.replace("rpc/","")+q,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}}); }catch(e){ throw new Error("Nessuna connessione."); }
+  if(!r.ok) throw new Error("Non riesco a leggere i Plus ("+r.status+").");
+  return r.json();
+}
+async function presPlus(){
+  let I=[]; for(;;){ const b=await presLeggi("iscrizioni?select=week_key,day,slot,nome&order=created_at.asc,id.asc&limit=1000&offset="+I.length); I=I.concat(b); if(b.length<1000) break; }
+  const A=await presLeggi("corsi_annullati?select=week_key,day,slot"), no=new Set(A.map(x=>x.week_key+"|"+x.day+"|"+x.slot)), S={}, N={};
+  I.forEach(x=>{ const k=x.week_key+"|"+x.day+"|"+x.slot; (S[k]=S[k]||[]).push(x.nome); });
+  Object.keys(S).forEach(k=>{ const [w,g,o]=k.split("|"), di=+g, si=+o; if(di>4||no.has(k)||no.has("*|"+g+"|"+o)) return;
+    const l=new Date(w+"T12:00:00"); l.setDate(l.getDate()+3); const lun=mondayOf(l), d=new Date(lun); d.setDate(d.getDate()+di); const giorno=isoLoc(d);
+    d.setHours(16+si,30,0,0); if(giorno<PRES_DAL||d>new Date()) return;
+    S[k].slice(0,POSTI[plusGiorno(di,lun)[si]]||8).forEach(n=>{ const c=presK(n); (N[c]=N[c]||{nome:n.trim(),date:new Set()}).date.add(giorno); }); });
+  return N;
+}
+async function presDati(){
+  const [scuola,agonisti,N]=await Promise.all([prpc("pres_riepilogo",{p_gruppo:"scuola"}),prpc("pres_riepilogo",{p_gruppo:"agonisti"}),presPlus()]);
+  const unisci=x=>{ const c=presK(x.nome), pl=N[c]; delete N[c]; const segni=new Set(x.date_p); x.solo_plus=pl?[...pl.date].filter(d=>!segni.has(d)).sort():[]; x.date_p=[...segni,...x.solo_plus].sort(); x.totale=x.date_p.length;
+    x.giorni=[...new Set([...x.giorni,...x.solo_plus.map(k=>new Date(k+"T12:00:00").getDay()-1)])].sort(); };
+  agonisti.forEach(unisci); scuola.forEach(unisci);
+  Object.values(N).forEach(p=>{ const d=[...p.date].sort(); agonisti.push({nome:p.nome,giorni:[...new Set(d.map(k=>new Date(k+"T12:00:00").getDay()-1))].sort(),date_p:d,solo_plus:d,totale:d.length}); });
+  [scuola,agonisti].forEach(l=>l.sort((x,y)=>y.totale-x.totale||x.nome.localeCompare(y.nome)));
+  return {scuola,agonisti};
+}
 function presApri(){ if(P.cod) presCarica(); else presLogin(""); }
 function presLogin(e){
   pbox().innerHTML=`<div class="card"><h3>Codice staff</h3><p style="margin:0 0 10px">È lo stesso dell'app Corsi Plus. Lo chiede solo la prima volta su questo telefono.</p>
@@ -819,9 +848,8 @@ function presLogin(e){
 }
 async function presCarica(){
   const n=++P.n; P.lista=null; P.apri=""; if(P.vista==="graf"){ presGraf(n); return; } presDis("");
-  try{ const l=await prpc("pres_riepilogo",{p_gruppo:P.grp}); if(n!==P.n) return;
-    l.forEach(x=>{ x.totale=Number(x.totale); }); l.sort((x,y)=>y.totale-x.totale||x.nome.localeCompare(y.nome));
-    P.lista=l; store.set("pres_cod",P.cod); presDis(""); }
+  try{ const D=await presDati(); if(n!==P.n) return;
+    P.lista=D[P.grp]; store.set("pres_cod",P.cod); presDis(""); }
   catch(e){ if(n!==P.n) return; if(e.message==="PIN"){ P.cod=""; store.set("pres_cod",""); presLogin("Codice non corretto."); } else presDis(e.message); }
 }
 const presG=x=>x.giorni.map(i=>DAYS[i].charAt(0)+DAYS[i].slice(1).toLowerCase()).join(", ");
@@ -833,8 +861,8 @@ function presVistaLega(){ pbox().querySelectorAll("#pV button").forEach(b=>b.onc
 const PIOGGIA=["2026-12-18","2026-12-21","2026-12-23"];
 async function presGraf(n){
   pbox().innerHTML=presVista()+`<div class="card">Carico i grafici…</div>`; presVistaLega();
-  try{ const [a,b]=await Promise.all(["scuola","agonisti"].map(g=>prpc("pres_riepilogo",{p_gruppo:g}))); if(n!==P.n) return;
-    const T={}; [a,b].forEach((l,i)=>l.forEach(x=>x.date_p.forEach(d=>{ (T[d]=T[d]||[0,0])[i]++; }))); P.giorni=T; store.set("pres_cod",P.cod); presGrafDis(); }
+  try{ const D=await presDati(); if(n!==P.n) return;
+    const T={}; [D.scuola,D.agonisti].forEach((l,i)=>l.forEach(x=>x.date_p.forEach(d=>{ (T[d]=T[d]||[0,0])[i]++; }))); P.giorni=T; store.set("pres_cod",P.cod); presGrafDis(); }
   catch(e){ if(n!==P.n) return; if(e.message==="PIN"){ P.cod=""; store.set("pres_cod",""); presLogin("Codice non corretto."); return; }
     pbox().innerHTML=presVista()+`<div class="perr">${escH(e.message)} <button class="setbtn" style="color:inherit" id="pR">Riprova</button></div>`; presVistaLega(); document.getElementById("pR").onclick=()=>presCarica(); }
 }
@@ -852,7 +880,7 @@ function presGrafDis(){
     <div class="card"><h3>Settimana per settimana</h3><table class="gh"><thead><tr><th>Dal</th>${NG.map(g=>`<th>${g.slice(0,3)}</th>`).join("")}<th>Tot</th></tr></thead><tbody>${sett}</tbody></table>
       <p class="note" id="gS">${P.sel&&T[P.sel]?`<b>${NG[gs(P.sel)]} ${presD(P.sel)}</b>: scuola tennis ${T[P.sel][0]}, agonisti ${T[P.sel][1]}`:"Più scuro = più presenze. Tocca un numero per vedere scuola e agonisti."}</p>
       <p class="note">Con la nuvola: giorno di pioggia. La scuola tennis non fa atletica e vengono meno agonisti, quindi non conta nelle medie.</p></div>
-    <p class="note">Contano solo i segni sui fogli: chi viene ma non segna non compare.</p>`;
+    <p class="note">Agonisti: crocette sui fogli e Plus insieme. Ogni ragazzo conta una volta sola al giorno.</p>`;
   presVistaLega();
   pbox().querySelectorAll("#gM button").forEach(b=>b.onclick=()=>{ P.mese=b.dataset.m; presGrafDis(); });
   pbox().querySelectorAll(".gh button").forEach(b=>b.onclick=()=>{ P.sel=b.dataset.k; presGrafDis(); });
@@ -863,18 +891,18 @@ function presDis(err){
     ${err?`<div class="perr">${escH(err)} <button class="setbtn" style="color:inherit" id="pR">Riprova</button></div>`:""}
     ${L?`<div class="pcount"><span>Dal 5 ottobre, ${L.length} ragazzi</span><span><b>${L.reduce((s,x)=>s+x.totale,0)}</b> presenze</span></div>
       <input class="pin" id="pQ" type="search" placeholder="Cerca un nome" aria-label="Cerca un nome" value="${escH(P.q)}">
-      <p class="note">Tocca un nome per vedere le date.</p><div class="card" id="pLst"></div><button class="big" id="rC">Copia per Excel</button>`:err?"":`<div class="card">Carico il riepilogo…</div>`}`;
+      <p class="note">${P.grp==="agonisti"?"Crocette e Plus insieme, una sola presenza al giorno. ":""}Tocca un nome per vedere le date.</p><div class="card" id="pLst"></div><button class="big" id="rC">Copia per Excel</button>`:err?"":`<div class="card">Carico il riepilogo…</div>`}`;
   presVistaLega();
   pbox().querySelectorAll("#pG button").forEach(b=>b.onclick=()=>{ P.grp=b.dataset.g; store.set("pres_grp",P.grp); P.q=""; presCarica(); });
   if(err) document.getElementById("pR").onclick=()=>presCarica();
   if(!L) return;
   document.getElementById("pQ").oninput=e=>{ P.q=e.target.value; presLst(); };
-  document.getElementById("rC").onclick=async e=>{ try{ await navigator.clipboard.writeText("Nome\tGiorni\tPresenze\tDate\n"+L.map(x=>[x.nome,presG(x),x.totale,x.date_p.map(presD).join(" ")].join("\t")).join("\n")); e.target.textContent="Copiato: incollalo in Excel"; }catch(_){ e.target.textContent="Copia non riuscita"; } };
+  document.getElementById("rC").onclick=async e=>{ try{ await navigator.clipboard.writeText("Nome\tGiorni\tPresenze\tDi cui solo Plus\tDate\n"+L.map(x=>[x.nome,presG(x),x.totale,x.solo_plus.length,x.date_p.map(presD).join(" ")].join("\t")).join("\n")); e.target.textContent="Copiato: incollalo in Excel"; }catch(_){ e.target.textContent="Copia non riuscita"; } };
   presLst();
 }
 function presLst(){
   const q=P.q.trim().toLowerCase(), V=P.lista.filter(x=>x.nome.toLowerCase().includes(q)), box=document.getElementById("pLst");
-  box.innerHTML=V.map(x=>{ const on=P.apri===x.nome; return `<button class="prie" data-n="${escH(x.nome)}" aria-expanded="${on}"><span>${escH(x.nome)}<small>${presG(x)}</small>${on?`<small class="pdate">${x.date_p.length?"Presente: "+x.date_p.map(presD).join(", "):"Nessuna presenza segnata"}</small>`:""}</span><b>${x.totale}</b></button>`; }).join("")||"Nessun nome trovato.";
+  box.innerHTML=V.map(x=>{ const on=P.apri===x.nome; return `<button class="prie" data-n="${escH(x.nome)}" aria-expanded="${on}"><span>${escH(x.nome)}<small>${presG(x)}</small>${on?`<small class="pdate">${x.date_p.length?"Presente: "+x.date_p.map(presD).join(", "):"Nessuna presenza"}${x.solo_plus.length?`<br>Di cui ${x.solo_plus.length} dai Plus, senza crocetta: ${x.solo_plus.map(presD).join(", ")}`:""}</small>`:""}</span><b>${x.totale}</b></button>`; }).join("")||"Nessun nome trovato.";
   box.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ P.apri=P.apri===b.dataset.n?"":b.dataset.n; presLst(); });
 }
 

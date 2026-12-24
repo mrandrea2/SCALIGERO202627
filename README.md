@@ -83,5 +83,6 @@ Sono normali liste di testo: si modificano senza toccare il resto del codice.
 La sezione **PRESENZE** si apre con il codice staff (lo stesso dei Corsi Plus). Elenchi e segni stanno su Supabase,
 tabelle `pres_iscritti` e `pres_segni`: non sono leggibili con la chiave pubblica, solo tramite `pres_riepilogo`.
 Dall'app si legge soltanto il riepilogo: le presenze si segnano sui fogli di carta e si caricano nel database.
+Alle crocette si uniscono da soli i Plus svolti (tabella `iscrizioni`, solo titolari): ogni ragazzo conta una volta al giorno.
 **Non scrivere mai i nomi dei ragazzi in questo repository: e' pubblico.**
 I periodi senza Plus si cambiano in `PLUS_PAUSE`.
